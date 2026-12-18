@@ -1,84 +1,114 @@
-import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, within } from "@testing-library/react";
 
-vi.mock("../screenshot-manifest.js", () => ({
-  SCREENSHOT_AVAILABILITY: {
-    hero: "webp",
-    cari: "svg",
-    profil: "png",
-    kunjungan: null,
-  },
-}));
+import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 
 import LandingPage from "../pages/LandingPage.jsx";
 import { SCREENSHOTS } from "../content.js";
 
 describe("Screenshots dengan aset tersedia", () => {
-  it("memakai gambar hero dari daftar manifest dan turun ke fallback saat gagal", () => {
+  it("menampilkan dua screenshot aplikasi pada hero", () => {
     render(<LandingPage />);
 
-    const hero = screen.getByRole("img", { name: "Tampilan aplikasi HandyMany" });
-    expect(hero.tagName).toBe("IMG");
-    expect(hero).toHaveAttribute("src", "/assets/screens/hero.webp");
-    expect(hero).toHaveAttribute("width", "540");
-    expect(hero).toHaveAttribute("height", "1170");
-    expect(hero).toHaveAttribute("fetchpriority", "high");
-    expect(hero).not.toHaveAttribute("loading");
-
-    fireEvent.error(hero);
-    const fallback = screen.getByRole("img", {
-      name: "Tampilan aplikasi HandyMany",
+    const hero = screen.getByRole("region", {
+      name: "Perbaikan rumah di Batam, lebih mudah.",
     });
-    expect(fallback).toHaveAttribute("src", "/assets/app-screenshot.svg");
-    expect(fallback).toHaveAttribute("width", "323");
-    expect(fallback).toHaveAttribute("height", "506");
 
-    fireEvent.error(fallback);
-    expect(
-      screen.queryByRole("img", { name: "Tampilan aplikasi HandyMany" }),
-    ).not.toBeInTheDocument();
-    const placeholder = screen.getByRole("img", {
-      name: SCREENSHOTS.hero.placeholder,
+    const userImage = within(hero).getByRole("img", {
+      name: "Tampilan beranda aplikasi HandyMany untuk pengguna jasa",
     });
-    expect(placeholder).toHaveTextContent(SCREENSHOTS.hero.placeholder);
+
+    const technicianImage = within(hero).getByRole("img", {
+      name: "Tampilan dashboard aplikasi HandyMany untuk teknisi",
+    });
+
+    expect(userImage).toBeInTheDocument();
+    expect(technicianImage).toBeInTheDocument();
+
+    expect(userImage.getAttribute("src")).toContain(
+      "15%20%E2%80%93%20Beranda%20Pengguna.png",
+    );
+
+    expect(technicianImage.getAttribute("src")).toContain(
+      "61%20%C2%B7%20Dashboard%20Penyedia",
+    );
   });
 
-  it("merender galeri campuran gambar dan placeholder serta fallback error", () => {
+  it("merender gambar galeri dengan atribut yang benar", () => {
     render(<LandingPage />);
+
     const section = document.getElementById("tampilan");
     const [cari, profil, kunjungan] = SCREENSHOTS.gallery;
 
-    const cariImage = within(section).getByRole("img", { name: cari.alt });
-    expect(cariImage).toHaveAttribute("src", "/assets/screens/cari.svg");
+    const cariImage = within(section).getByRole("img", {
+      name: cari.alt,
+    });
+
+    expect(cariImage).toHaveAttribute(
+      "src",
+      "/assets/screens/cari.svg",
+    );
     expect(cariImage).toHaveAttribute("width", "390");
     expect(cariImage).toHaveAttribute("height", "844");
     expect(cariImage).toHaveAttribute("loading", "lazy");
 
-    const profilImage = within(section).getByRole("img", { name: profil.alt });
-    expect(profilImage).toHaveAttribute("src", "/assets/screens/profil.png");
+    const profilImage = within(section).getByRole("img", {
+      name: profil.alt,
+    });
+
+    expect(profilImage).toHaveAttribute(
+      "src",
+      "/assets/screens/profil.png",
+    );
     expect(profilImage).toHaveAttribute("width", "720");
     expect(profilImage).toHaveAttribute("height", "1491");
+    expect(profilImage).toHaveAttribute("loading", "lazy");
 
-    const placeholders = within(section).getAllByRole("img", {
-      name: kunjungan.placeholder,
+    const kunjunganImage = within(section).getByRole("img", {
+      name: kunjungan.alt,
     });
-    expect(placeholders).toHaveLength(1);
-    expect(within(section).getByText(kunjungan.label)).toBeInTheDocument();
+
+    expect(kunjunganImage).toHaveAttribute(
+      "src",
+      "/assets/screens/kunjungan.svg",
+    );
+    expect(kunjunganImage).toHaveAttribute("width", "390");
+    expect(kunjunganImage).toHaveAttribute("height", "844");
+    expect(kunjunganImage).toHaveAttribute("loading", "lazy");
 
     for (const image of section.querySelectorAll("img")) {
       expect(image.getAttribute("alt")).toBeTruthy();
       expect(image).toHaveAttribute("width");
       expect(image).toHaveAttribute("height");
+      expect(image).toHaveAttribute("loading", "lazy");
     }
+  });
 
-    fireEvent.error(cariImage);
+  it("menampilkan placeholder ketika gambar galeri gagal dimuat", () => {
+    render(<LandingPage />);
+
+    const section = document.getElementById("tampilan");
+    const [, , kunjungan] = SCREENSHOTS.gallery;
+
+    const kunjunganImage = within(section).getByRole("img", {
+      name: kunjungan.alt,
+    });
+
+    fireEvent.error(kunjunganImage);
+
+    const placeholder = within(section).getByRole("img", {
+      name: kunjungan.placeholder,
+    });
+
+    expect(placeholder).toBeInTheDocument();
+
     expect(
-      within(section).queryByRole("img", { name: cari.alt }),
+      within(section).getByText(kunjungan.label),
+    ).toBeInTheDocument();
+
+    expect(
+      within(section).queryByRole("img", {
+        name: kunjungan.alt,
+      }),
     ).not.toBeInTheDocument();
-    expect(
-      within(section).getAllByRole("img", { name: kunjungan.placeholder }),
-    ).toHaveLength(2);
-    expect(within(section).getByText(cari.label)).toBeInTheDocument();
-    expect(within(section).getByText(profil.label)).toBeInTheDocument();
   });
 });

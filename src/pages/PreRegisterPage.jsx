@@ -1,4 +1,5 @@
-﻿import { useState, useEffect } from "react";
+﻿
+import { useState, useEffect } from "react";
 import Container from "../components/Container/Container.jsx";
 import Button from "../components/Button/Button.jsx";
 import { SiteBrand } from "../components/SiteHeader/SiteHeader.jsx";
@@ -10,6 +11,7 @@ import {
   CheckCircleIcon,
   ChevronDownIcon,
 } from "../components/Icons.jsx";
+
 import logoUrl from "../assets/logo fix svg.png";
 import penggunaImage from "../assets/15 – Beranda Pengguna.png";
 import teknisiImage from "../assets/61 · Dashboard Penyedia — Gratis.png";
@@ -29,9 +31,12 @@ function getInitialRole() {
 
   if (!p) return "";
 
-  return p.toLowerCase().includes("tekn") ||
-    p.toLowerCase().includes("penyedia")
-    ? "penyedia"
+  const normalized = p.toLowerCase();
+
+  return normalized.includes("tekn") ||
+    normalized.includes("penyedia") ||
+    normalized.includes("mitra")
+    ? "mitra"
     : "pengguna";
 }
 
@@ -65,10 +70,13 @@ function Field({ id, label, error, children }) {
 export default function PreRegisterPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
   const [role, setRole] = useState(getInitialRole);
+
   const [showForm, setShowForm] = useState(() =>
     Boolean(getInitialRole())
   );
+
   const [roleNotice, setRoleNotice] = useState("");
   const [formNotice, setFormNotice] = useState("");
   const [openFaq, setOpenFaq] = useState(0);
@@ -355,7 +363,6 @@ export default function PreRegisterPage() {
                 className={styles.heroTitle}
               >
                 Mulai Perjalananmu{" "}
-
                 <span className={styles.accent}>
                   Bersama HandyMany.
                 </span>
@@ -423,10 +430,9 @@ export default function PreRegisterPage() {
                 </div>
               </div>
 
-              {/* DUA MOCKUP HP SEPERTI HERO */}
+              {/* DUA MOCKUP HP */}
               <div className={styles.bannerVisual}>
                 <div className={styles.bannerScreenshots}>
-                  {/* MOCKUP PENGGUNA */}
                   <div
                     className={`${styles.bannerScreenshot} ${styles.bannerScreenshotUser}`}
                   >
@@ -434,13 +440,14 @@ export default function PreRegisterPage() {
                       <img
                         src={penggunaImage}
                         alt="Tampilan beranda aplikasi HandyMany untuk pengguna"
+                        width="390"
+                        height="844"
                       />
                     </div>
 
                     <span>Pengguna</span>
                   </div>
 
-                  {/* MOCKUP TEKNISI */}
                   <div
                     className={`${styles.bannerScreenshot} ${styles.bannerScreenshotProvider}`}
                   >
@@ -448,6 +455,8 @@ export default function PreRegisterPage() {
                       <img
                         src={teknisiImage}
                         alt="Tampilan dashboard aplikasi HandyMany untuk teknisi atau penyedia jasa"
+                        width="390"
+                        height="844"
                       />
                     </div>
 
@@ -513,16 +522,12 @@ export default function PreRegisterPage() {
 
                   <li>
                     <CheckCircleIcon />
-                    <span>
-                      Lihat profil dan portofolio.
-                    </span>
+                    <span>Lihat profil dan portofolio.</span>
                   </li>
 
                   <li>
                     <CheckCircleIcon />
-                    <span>
-                      Temukan layanan sesuai kebutuhan.
-                    </span>
+                    <span>Temukan layanan sesuai kebutuhan.</span>
                   </li>
                 </ul>
 
@@ -534,7 +539,7 @@ export default function PreRegisterPage() {
                 </Button>
               </article>
 
-              {/* TEKNISI / PENYEDIA JASA */}
+              {/* TEKNISI */}
               <article
                 className={[
                   styles.roleCard,
@@ -561,9 +566,7 @@ export default function PreRegisterPage() {
 
                   <li>
                     <CheckCircleIcon />
-                    <span>
-                      Bangun profil profesional.
-                    </span>
+                    <span>Bangun profil profesional.</span>
                   </li>
 
                   <li>
@@ -635,9 +638,7 @@ export default function PreRegisterPage() {
                     untuk menampilkan formulir yang sesuai.
                   </p>
 
-                  <div
-                    className={styles.formPlaceholderActions}
-                  >
+                  <div className={styles.formPlaceholderActions}>
                     <Button
                       onClick={() => pickRole("pengguna")}
                     >
@@ -913,31 +914,23 @@ export default function PreRegisterPage() {
                         aria-hidden="true"
                       />
 
-                      <span
-                        className={styles.benefitsVisualName}
-                      >
+                      <span className={styles.benefitsVisualName}>
                         HandyMany
                       </span>
                     </div>
 
                     <div className={styles.benefitsVisualRows}>
-                      <div
-                        className={styles.benefitsVisualRow}
-                      >
+                      <div className={styles.benefitsVisualRow}>
                         <span className={styles.bDot} />
                         Profil terverifikasi
                       </div>
 
-                      <div
-                        className={styles.benefitsVisualRow}
-                      >
+                      <div className={styles.benefitsVisualRow}>
                         <span className={styles.bDot} />
                         Portofolio pekerjaan
                       </div>
 
-                      <div
-                        className={styles.benefitsVisualRow}
-                      >
+                      <div className={styles.benefitsVisualRow}>
                         <span className={styles.bDot} />
                         Rating & ulasan
                       </div>

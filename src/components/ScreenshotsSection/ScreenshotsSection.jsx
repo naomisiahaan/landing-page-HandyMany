@@ -1,29 +1,27 @@
+
 import { useEffect, useRef, useState } from "react";
+
 import Container from "../Container/Container.jsx";
 import Section from "../Section/Section.jsx";
 import Reveal from "../Reveal/Reveal.jsx";
+
 import { CONTENT, SCREENSHOTS } from "../../content.js";
+
 import {
   availableExtension,
   screenshotSrc,
 } from "../../lib/screenshots.js";
+
 import styles from "./ScreenshotsSection.module.css";
 
 const GALLERY = SCREENSHOTS.gallery;
 const DESKTOP_QUERY = "(min-width: 900px)";
 
-function isDesktop() {
-  return (
-    typeof window !== "undefined" &&
-    typeof window.matchMedia === "function" &&
-    window.matchMedia(DESKTOP_QUERY).matches
-  );
-}
-
 function GalleryItem({ item }) {
   const [stage, setStage] = useState(() =>
     availableExtension(item.id) ? "asset" : "placeholder",
   );
+
   const ext = availableExtension(item.id);
 
   return (
@@ -43,106 +41,125 @@ function GalleryItem({ item }) {
             />
           ) : (
             <div
-              className={styles.placeholder}
               role="img"
               aria-label={item.placeholder}
+              className={styles.placeholder}
             >
               <span aria-hidden="true">{item.placeholder}</span>
             </div>
           )}
         </div>
-        <figcaption className={styles.caption}>{item.label}</figcaption>
+
+        <figcaption className={styles.caption}>
+          {item.label}
+        </figcaption>
       </figure>
     </li>
   );
 }
 
-function scrollBehavior() {
-  if (
-    typeof window !== "undefined" &&
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    return "auto";
-  }
-  return "smooth";
-}
-
 export default function ScreenshotsSection() {
-  const { screenshots } = CONTENT;
   const [active, setActive] = useState(0);
-  const [desktop, setDesktop] = useState(isDesktop);
+  const [isDesktop, setIsDesktop] = useState(false);
   const trackRef = useRef(null);
-  const lastIndex = GALLERY.length - 1;
 
   useEffect(() => {
-    if (typeof window.matchMedia !== "function") return undefined;
-    const query = window.matchMedia(DESKTOP_QUERY);
-    const update = () => setDesktop(query.matches);
+    const media = window.matchMedia(DESKTOP_QUERY);
+
+    const update = () => setIsDesktop(media.matches);
+
     update();
-    if (typeof query.addEventListener === "function") {
-      query.addEventListener("change", update);
-      return () => query.removeEventListener("change", update);
-    }
-    if (typeof query.addListener === "function") {
-      query.addListener(update);
-      return () => query.removeListener(update);
-    }
-    return undefined;
+
+    media.addEventListener("change", update);
+
+    return () => media.removeEventListener("change", update);
   }, []);
 
-  const goTo = (index) => {
-    const next = Math.min(Math.max(index, 0), lastIndex);
-    setActive(next);
+  useEffect(() => {
+    if (isDesktop) return;
 
     const track = trackRef.current;
-    const target = track?.children?.[next];
-    if (!track || !target) return;
+    if (!track) return;
+
+    const items = Array.from(track.children);
+    const currentItem = items[active];
+
+    if (!currentItem) return;
+
+    const targetPosition =
+      currentItem.offsetLeft - track.offsetLeft;
 
     if (typeof track.scrollTo === "function") {
-      const left =
-        target.getBoundingClientRect().left -
-        track.getBoundingClientRect().left +
-        track.scrollLeft;
-      track.scrollTo({ left, behavior: scrollBehavior() });
+      track.scrollTo({
+        left: targetPosition,
+        behavior: "smooth",
+      });
+    } else {
+      track.scrollLeft = targetPosition;
+    }
+  }, [active, isDesktop]);
+
+  const goTo = (index) => {
+    setActive(
+      Math.max(0, Math.min(index, GALLERY.length - 1)),
+    );
+  };
+
+  const handleKeyboard = (event) => {
+    switch (event.key) {
+      case "Home":
+        event.preventDefault();
+        goTo(0);
+        break;
+
+      case "End":
+        event.preventDefault();
+        goTo(GALLERY.length - 1);
+        break;
+
+      case "ArrowLeft":
+        event.preventDefault();
+        goTo(active - 1);
+        break;
+
+      case "ArrowRight":
+        event.preventDefault();
+        goTo(active + 1);
+        break;
+
+      default:
+        break;
     }
   };
 
   const handleScroll = () => {
     const track = trackRef.current;
-    if (!track) return;
-    const rect = track.getBoundingClientRect();
-    if (!rect.width) return;
 
-    const center = rect.left + rect.width / 2;
-    let nearest = 0;
-    let smallest = Infinity;
-    Array.from(track.children).forEach((item, index) => {
-      const itemRect = item.getBoundingClientRect();
-      const distance = Math.abs((itemRect.left + itemRect.right) / 2 - center);
-      if (distance < smallest) {
-        smallest = distance;
-        nearest = index;
+    if (!track || isDesktop) return;
+
+    const items = Array.from(track.children);
+    const center =
+      track.scrollLeft + track.clientWidth / 2;
+
+    let nearestIndex = 0;
+    let nearestDistance = Infinity;
+
+    items.forEach((item, index) => {
+      const itemCenter =
+        item.offsetLeft + item.offsetWidth / 2;
+
+      const distance = Math.abs(center - itemCenter);
+
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearestIndex = index;
       }
     });
-    if (nearest !== active) setActive(nearest);
+
+    setActive(nearestIndex);
   };
 
-  const handleKeyDown = (event) => {
-    if (event.key === "Home") {
-      event.preventDefault();
-      goTo(0);
-    } else if (event.key === "End") {
-      event.preventDefault();
-      goTo(lastIndex);
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      goTo(active + 1);
-    } else if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      goTo(active - 1);
-    }
-  };
+  const screenshots = CONTENT.screenshots;
 
   return (
     <Section
@@ -153,10 +170,16 @@ export default function ScreenshotsSection() {
       <Container>
         <Reveal>
           <div className={styles.head}>
-            <h2 id="screenshots-title" className={styles.title}>
+            <h2
+              id="screenshots-title"
+              className={styles.title}
+            >
               {screenshots.title}
             </h2>
-            <p className={styles.subtitle}>{screenshots.subtitle}</p>
+
+            <p className={styles.subtitle}>
+              {screenshots.subtitle}
+            </p>
           </div>
 
           <div
@@ -166,48 +189,51 @@ export default function ScreenshotsSection() {
             aria-label={screenshots.listLabel}
           >
             <ul
-              id="galeri-tampilan"
               ref={trackRef}
+              id="galeri-tampilan"
               className={styles.track}
               aria-label={screenshots.listLabel}
               onScroll={handleScroll}
             >
               {GALLERY.map((item) => (
-                <GalleryItem key={item.id} item={item} />
+                <GalleryItem
+                  key={item.id}
+                  item={item}
+                />
               ))}
             </ul>
 
-            {!desktop && (
+            {!isDesktop && (
               <div className={styles.controls}>
                 <button
                   type="button"
-                  className={styles.control}
-                  aria-label="Tampilan sebelumnya"
+                  onClick={() => goTo(active - 1)}
+                  onKeyDown={handleKeyboard}
                   aria-controls="galeri-tampilan"
                   disabled={active === 0}
-                  onClick={() => goTo(active - 1)}
-                  onKeyDown={handleKeyDown}
+                  aria-label="Tampilan sebelumnya"
                 >
-                  <span aria-hidden="true">←</span>
+                  Sebelumnya
                 </button>
-                <p className={styles.status} aria-live="polite">
-                  {active + 1} / {GALLERY.length}
-                </p>
+
                 <button
                   type="button"
-                  className={styles.control}
-                  aria-label="Tampilan berikutnya"
-                  aria-controls="galeri-tampilan"
-                  disabled={active === lastIndex}
                   onClick={() => goTo(active + 1)}
-                  onKeyDown={handleKeyDown}
+                  onKeyDown={handleKeyboard}
+                  aria-controls="galeri-tampilan"
+                  disabled={active === GALLERY.length - 1}
+                  aria-label="Tampilan berikutnya"
                 >
-                  <span aria-hidden="true">→</span>
+                  Berikutnya
                 </button>
               </div>
             )}
-            <p className="visually-hidden">
-              {`Tampilan ${active + 1} dari ${GALLERY.length}`}
+
+            <p
+              className="visually-hidden"
+              aria-live="polite"
+            >
+              Tampilan {active + 1} dari {GALLERY.length}
             </p>
           </div>
         </Reveal>

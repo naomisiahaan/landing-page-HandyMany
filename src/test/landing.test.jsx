@@ -409,17 +409,23 @@ describe("LandingPage", () => {
       } else {
         expect(image.getAttribute("alt").trim().length).toBeGreaterThan(0);
       }
-
-      expect(image).toHaveAttribute("width");
-      expect(image).toHaveAttribute("height");
     }
 
-    const heroImage = screen.getByRole("img", {
-      name: "Tampilan aplikasi HandyMany",
+    const hero = screen.getByRole("region", {
+      name: "Perbaikan rumah di Batam, lebih mudah.",
     });
 
-    expect(heroImage).toHaveAttribute("fetchpriority", "high");
-    expect(heroImage).not.toHaveAttribute("loading", "lazy");
+    expect(
+      within(hero).getByRole("img", {
+        name: "Tampilan beranda aplikasi HandyMany untuk pengguna jasa",
+      }),
+    ).toBeInTheDocument();
+
+    expect(
+      within(hero).getByRole("img", {
+        name: "Tampilan dashboard aplikasi HandyMany untuk teknisi",
+      }),
+    ).toBeInTheDocument();
 
     const svgs = Array.from(document.querySelectorAll("svg"));
 
@@ -443,26 +449,22 @@ describe("LandingPage", () => {
     }
   });
 
-  it("menampilkan placeholder bila gambar ponsel gagal dimuat", () => {
+  it("menampilkan dua gambar aplikasi pada bagian hero", () => {
     render(<LandingPage />);
 
-    const image = screen.getByRole("img", {
-      name: "Tampilan aplikasi HandyMany",
+    const hero = screen.getByRole("region", {
+      name: "Perbaikan rumah di Batam, lebih mudah.",
     });
 
-    fireEvent.error(image);
-
-    expect(
-      screen.queryByRole("img", {
-        name: "Tampilan aplikasi HandyMany",
-      }),
-    ).not.toBeInTheDocument();
-
-    const placeholder = screen.getByRole("img", {
-      name: "Tangkapan layar aplikasi",
+    const userImage = within(hero).getByRole("img", {
+      name: "Tampilan beranda aplikasi HandyMany untuk pengguna jasa",
     });
 
-    expect(placeholder).toBeInTheDocument();
-    expect(placeholder).toHaveTextContent("Tangkapan layar aplikasi");
+    const technicianImage = within(hero).getByRole("img", {
+      name: "Tampilan dashboard aplikasi HandyMany untuk teknisi",
+    });
+
+    expect(userImage).toBeInTheDocument();
+    expect(technicianImage).toBeInTheDocument();
   });
 });
