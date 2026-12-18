@@ -12,6 +12,8 @@ export const CONFIG = {
   PERAN_TEKNISI: "Teknisi",
   ANALYTICS: "none",
   SITE_URL: "https://GANTI-DOMAIN.my.id",
+  KONTAK_WHATSAPP: null,
+  KONTAK_EMAIL: null,
 };
 
 const PLACEHOLDER_KEYS = [

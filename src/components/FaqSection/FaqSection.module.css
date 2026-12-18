@@ -1,0 +1,135 @@
+.section {
+  padding-block: var(--section-pad);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.head {
+  max-width: 36rem;
+}
+
+.title {
+  font-size: var(--text-h2);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 48rem;
+  margin-top: var(--space-8);
+}
+
+.item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition: border-color 150ms ease;
+}
+
+.item[open] {
+  border-color: var(--color-primary);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 56px;
+  padding: 14px var(--space-4);
+  border-radius: var(--radius-card);
+  color: var(--color-navy);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+  list-style: none;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary:hover {
+  background-color: var(--color-primary-soft);
+}
+
+.question {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.icon {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background-color: var(--color-chip-bg);
+  color: var(--color-primary);
+}
+
+.icon::before,
+.icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transition: transform 150ms ease;
+}
+
+.icon::before {
+  transform: translate(-50%, -50%);
+}
+
+.icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.item[open] .icon::after {
+  transform: translate(-50%, -50%) rotate(90deg) scaleX(0);
+}
+
+.answer {
+  padding: 0 var(--space-4) 20px;
+  color: var(--color-navy);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.answer a {
+  display: inline-block;
+  padding-block: 2px;
+  border-radius: 4px;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.answer a:hover {
+  color: var(--color-primary-hover);
+  text-decoration-thickness: 2px;
+}
+
+@media (min-width: 768px) {
+  .list {
+    margin-top: 40px;
+  }
+
+  .summary {
+    padding: 18px var(--space-6);
+  }
+
+  .answer {
+    padding: 0 var(--space-6) var(--space-6);
+  }
+}

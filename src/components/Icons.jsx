@@ -100,6 +100,38 @@ export function WrenchIcon() {
   );
 }
 
+export function SearchIcon() {
+  return (
+    <Icon>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </Icon>
+  );
+}
+
+export function CalendarClockIcon() {
+  return (
+    <Icon>
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M8 3v4" />
+      <path d="M16 3v4" />
+      <path d="M3 10h18" />
+      <path d="M12 13v3l2 1.5" />
+    </Icon>
+  );
+}
+
+export function CashIcon() {
+  return (
+    <Icon>
+      <rect x="2.5" y="6" width="19" height="12" rx="2" />
+      <circle cx="12" cy="12" r="2.5" />
+      <path d="M6 10v4" />
+      <path d="M18 10v4" />
+    </Icon>
+  );
+}
+
 export function CheckIcon() {
   return (
     <Icon>
@@ -119,3 +151,6 @@ export const SERVICE_ICONS = {
   atap: HouseIcon,
   serbaguna: WrenchIcon,
 };
+
+/** @type {Array<() => React.ReactElement>} */
+export const STEP_ICONS = [SearchIcon, CalendarClockIcon, CashIcon];

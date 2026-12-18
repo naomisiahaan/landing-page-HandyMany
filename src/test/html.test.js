@@ -8,6 +8,8 @@ const read = (name) => readFileSync(resolve(root, name), "utf8");
 describe("HTML statis", () => {
   const index = read("index.html");
   const thanks = read("terima-kasih.html");
+  const privacy = read("kebijakan-privasi.html");
+  const notFound = read("404.html");
 
   it("index.html memuat meta SEO, bahasa, dan noscript", () => {
     expect(index).toContain('<html lang="id">');
@@ -32,13 +34,41 @@ describe("HTML statis", () => {
     expect(thanks).toContain('<div id="root"></div>');
   });
 
+  it("kebijakan-privasi.html dapat diindeks dan memakai entri terpisah", () => {
+    expect(privacy).toContain('<html lang="id">');
+    expect(privacy).toContain("<title>Kebijakan Privasi — HandyMany</title>");
+    expect(privacy).not.toContain("<title>HandyMany");
+    expect(privacy).toContain('<meta name="robots" content="index, follow" />');
+    expect(privacy).toContain(
+      'href="https://GANTI-DOMAIN.my.id/kebijakan-privasi.html"',
+    );
+    expect(privacy).toContain('name="description"');
+    expect(privacy).toContain('property="og:title"');
+    expect(privacy).toContain('rel="icon"');
+    expect(privacy).toContain('src="/src/privacy.jsx"');
+    expect(privacy).toContain("<noscript>");
+    expect(privacy).toContain("index.html");
+    expect(privacy).toContain('<div id="root"></div>');
+  });
+
+  it("404.html statis sederhana, noindex, dan menautkan kembali ke beranda", () => {
+    expect(notFound).toContain('<html lang="id">');
+    expect(notFound).toContain('<meta name="robots" content="noindex" />');
+    expect(notFound).toContain("Halaman tidak ditemukan");
+    expect(notFound).toContain('href="/"');
+    expect(notFound).toContain("Kembali ke beranda");
+    expect(notFound).not.toContain("<script");
+  });
+
   it("robots.txt dan sitemap.xml tersedia di public", () => {
     const robots = read("public/robots.txt");
     expect(robots).toContain("Allow: /");
     expect(robots).toContain("Sitemap:");
     const sitemap = read("public/sitemap.xml");
     expect(sitemap).toContain("<urlset");
-    expect((sitemap.match(/<url>/g) ?? []).length).toBe(1);
+    expect((sitemap.match(/<url>/g) ?? []).length).toBe(2);
+    expect(sitemap).toContain("https://GANTI-DOMAIN.my.id/");
+    expect(sitemap).toContain("kebijakan-privasi.html");
     expect(sitemap).not.toContain("terima-kasih");
   });
 });

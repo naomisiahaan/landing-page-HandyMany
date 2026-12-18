@@ -1,11 +1,29 @@
 import { useState } from "react";
-import { CONTENT } from "../../content.js";
+import { SCREENSHOTS } from "../../content.js";
+import {
+  assetSrc,
+  availableExtension,
+  screenshotSrc,
+} from "../../lib/screenshots.js";
 import styles from "./PhoneMockup.module.css";
 
-const SCREENSHOT_SRC = `${import.meta.env.BASE_URL}assets/app-screenshot.png`;
+const HERO = SCREENSHOTS.hero;
+
+function initialStage() {
+  return availableExtension(HERO.id) ? "asset" : "legacy";
+}
 
 export default function PhoneMockup() {
-  const [failed, setFailed] = useState(false);
+  const [stage, setStage] = useState(initialStage);
+  const ext = availableExtension(HERO.id);
+  const asset =
+    stage === "asset" && ext ? screenshotSrc(HERO.id, ext) : null;
+  const src =
+    stage === "legacy" ? assetSrc(HERO.fallback) : asset;
+
+  const handleError = () => {
+    setStage((current) => (current === "asset" ? "legacy" : "failed"));
+  };
 
   return (
     <div className={styles.panel}>
@@ -15,30 +33,27 @@ export default function PhoneMockup() {
         <span className={`${styles.ring} ${styles.ringOuter}`} />
       </div>
 
-      <div className={styles.phone}>
-        <div className={styles.screen}>
-          {failed ? (
-            <div
-              className={styles.placeholder}
-              role="img"
-              aria-label={CONTENT.hero.imageFallback}
-            >
-              {CONTENT.hero.imageFallback}
-            </div>
-          ) : (
-            <img
-              className={styles.image}
-              src={SCREENSHOT_SRC}
-              alt={CONTENT.hero.imageAlt}
-              width="540"
-              height="1170"
-              fetchPriority="high"
-              decoding="async"
-              onError={() => setFailed(true)}
-            />
-          )}
-        </div>
-        <div className={styles.notch} aria-hidden="true" />
+      <div className={styles.phone} data-mode={stage}>
+        {src ? (
+          <img
+            className={styles.image}
+            src={src}
+            alt={HERO.alt}
+            width={stage === "asset" ? HERO.width : HERO.fallbackWidth}
+            height={stage === "asset" ? HERO.height : HERO.fallbackHeight}
+            fetchPriority="high"
+            decoding="async"
+            onError={handleError}
+          />
+        ) : (
+          <div
+            className={styles.placeholder}
+            role="img"
+            aria-label={HERO.placeholder}
+          >
+            {HERO.placeholder}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -20,6 +20,7 @@ export default function ServicesSection() {
                 key={item.id}
                 icon={SERVICE_ICONS[item.id]}
                 label={item.label}
+                description={item.description}
               />
             ))}
           </ul>

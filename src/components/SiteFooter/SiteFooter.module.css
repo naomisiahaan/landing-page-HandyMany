@@ -29,6 +29,14 @@
   line-height: 1.5;
 }
 
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
 .nav {
   display: flex;
   flex-wrap: wrap;
@@ -55,17 +63,93 @@
   color: var(--color-primary-hover);
 }
 
+.contact {
+  min-width: 0;
+}
+
+.contactTitle {
+  color: var(--color-navy);
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: var(--space-1);
+  list-style: none;
+}
+
+.contactLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 4px 2px;
+  border-radius: 4px;
+  color: var(--color-primary);
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+  transition: color 150ms ease;
+}
+
+.contactLink:hover {
+  color: var(--color-primary-hover);
+  text-decoration-thickness: 2px;
+}
+
 .bottom {
   margin-top: var(--space-6);
   padding-top: var(--space-6);
   border-top: 1px solid var(--color-border);
 }
 
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  max-width: 64rem;
+}
+
 .privacy {
-  max-width: 60rem;
   color: var(--color-gray);
   font-size: var(--text-small);
   line-height: 1.6;
+}
+
+.privacyLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 4px 2px;
+  border-radius: 4px;
+  color: var(--color-primary);
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 150ms ease;
+}
+
+.privacyLink:hover {
+  color: var(--color-primary-hover);
+  text-decoration-thickness: 2px;
+}
+
+.copyright {
+  margin-top: var(--space-2);
+  color: #4e5d73;
+  font-size: var(--text-small);
+  line-height: 1.5;
 }
 
 @media (min-width: 768px) {
@@ -80,12 +164,35 @@
     gap: var(--space-8);
   }
 
+  .side {
+    align-items: flex-end;
+    text-align: right;
+  }
+
   .nav {
-    flex: 0 0 auto;
+    justify-content: flex-end;
     margin-left: 0;
+  }
+
+  .contactList {
+    align-items: flex-end;
   }
 
   .bottom {
     margin-top: var(--space-8);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-8);
+  }
+
+  .legal {
+    flex: 1 1 auto;
+  }
+
+  .copyright {
+    flex: 0 0 auto;
+    margin-top: 12px;
+    text-align: right;
   }
 }

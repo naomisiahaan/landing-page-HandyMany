@@ -37,22 +37,25 @@ describe("LandingPage", () => {
     expect(screen.getByText(CONTENT.footer.privacy)).toBeInTheDocument();
   });
 
-  it("merender 8 layanan berurutan", () => {
+  it("merender 8 layanan berurutan dengan keterangan persis", () => {
     render(<LandingPage />);
     const section = document.getElementById("layanan");
     const items = within(section).getAllByRole("listitem");
     const expected = [
-      "Cuci AC",
-      "Perbaikan Listrik",
-      "Perbaikan Ledeng",
-      "Jasa Kebersihan",
-      "Pengecatan",
-      "Servis Elektronik",
-      "Perbaikan Atap",
-      "Jasa Serbaguna",
+      ["Cuci AC", "Pembersihan unit AC di rumahmu."],
+      ["Perbaikan Listrik", "Perbaikan instalasi dan titik listrik."],
+      ["Perbaikan Ledeng", "Perbaikan pipa, keran, dan saluran air."],
+      ["Jasa Kebersihan", "Pembersihan rumah per ruangan."],
+      ["Pengecatan", "Pengecatan interior atau eksterior."],
+      ["Servis Elektronik", "Servis perangkat elektronik rumah."],
+      ["Perbaikan Atap", "Perbaikan atap per blok 10 m²."],
+      ["Jasa Serbaguna", "Pekerjaan rumah lain di luar kategori."],
     ];
     expect(items).toHaveLength(8);
-    expect(items.map((item) => item.textContent)).toEqual(expected);
+    expected.forEach(([label, description], index) => {
+      expect(within(items[index]).getByText(label)).toBeInTheDocument();
+      expect(within(items[index]).getByText(description)).toBeInTheDocument();
+    });
   });
 
   it("merender 3 langkah cara kerja berurutan dengan teks persis", () => {
@@ -186,8 +189,23 @@ describe("LandingPage", () => {
     expect(document.getElementById("konten").tagName).toBe("MAIN");
 
     const footerNav = screen.getByRole("navigation", { name: "Tautan kaki" });
-    expect(within(footerNav).getAllByRole("link")).toHaveLength(3);
-    expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+    const footerLinks = within(footerNav).getAllByRole("link");
+    expect(footerLinks.map((link) => link.textContent)).toEqual([
+      "Layanan",
+      "Cara Kerja",
+      "Untuk Teknisi",
+      "Tampilan",
+      "Pertanyaan Umum",
+    ]);
+    for (const link of footerLinks) {
+      const id = link.getAttribute("href").slice(1);
+      expect(document.getElementById(id)).toBeInTheDocument();
+    }
+    const footer = screen.getByRole("contentinfo");
+    expect(
+      within(footer).getByRole("link", { name: "Kebijakan Privasi" }),
+    ).toHaveAttribute("href", "kebijakan-privasi.html");
+    expect(footer).toBeInTheDocument();
   });
 
   it("memiliki satu h1, urutan judul tanpa lompatan, dan struktur landmark", () => {
@@ -203,9 +221,11 @@ describe("LandingPage", () => {
       "Pilih teknisi",
       "Atur kunjungan",
       "Bayar setelah selesai",
+      "Lihat aplikasinya",
       "Untuk siapa HandyMany",
       "Untuk Pelanggan",
       "Untuk Teknisi",
+      "Pertanyaan umum",
       "Siap mencoba HandyMany?",
     ]);
     let previousLevel = 0;
@@ -243,7 +263,7 @@ describe("LandingPage", () => {
     expect(heroImage).not.toHaveAttribute("loading", "lazy");
 
     const svgs = Array.from(document.querySelectorAll("svg"));
-    expect(svgs).toHaveLength(8);
+    expect(svgs).toHaveLength(17);
     for (const svg of svgs) {
       expect(svg).toHaveAttribute("aria-hidden", "true");
       expect(svg).toHaveAttribute("focusable", "false");

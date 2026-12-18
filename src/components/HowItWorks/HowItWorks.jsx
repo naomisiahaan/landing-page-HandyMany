@@ -2,6 +2,7 @@ import Container from "../Container/Container.jsx";
 import Section from "../Section/Section.jsx";
 import Reveal from "../Reveal/Reveal.jsx";
 import StepCard from "../StepCard/StepCard.jsx";
+import { STEP_ICONS } from "../Icons.jsx";
 import { CONTENT } from "../../content.js";
 import styles from "./HowItWorks.module.css";
 
@@ -22,6 +23,7 @@ export default function HowItWorks() {
               <StepCard
                 key={step.title}
                 index={index}
+                icon={STEP_ICONS[index]}
                 title={step.title}
                 description={step.description}
               />

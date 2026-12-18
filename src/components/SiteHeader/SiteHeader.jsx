@@ -11,9 +11,10 @@ const SECTION_IDS = ["layanan", "cara-kerja", "untuk-teknisi"];
 /**
  * @param {Object} props
  * @param {boolean} [props.minimal] true di halaman terima kasih: tanpa tautan bagian, wordmark ke index.html
+ * @param {boolean} [props.crossPage] true di halaman selain landing: tautan anchor diarahkan ke index.html
  */
-export default function SiteHeader({ minimal = false }) {
-  const active = useActiveSection(minimal ? [] : SECTION_IDS);
+export default function SiteHeader({ minimal = false, crossPage = false }) {
+  const active = useActiveSection(minimal || crossPage ? [] : SECTION_IDS);
   const [scrolled, setScrolled] = useState(
     () => typeof window !== "undefined" && window.scrollY > 8,
   );
@@ -37,7 +38,7 @@ export default function SiteHeader({ minimal = false }) {
         <div className={styles.inner}>
           <a
             className={styles.wordmark}
-            href={minimal ? "index.html" : "#top"}
+            href={minimal || crossPage ? "index.html" : "#top"}
           >
             {CONTENT.brand}
           </a>
@@ -50,7 +51,7 @@ export default function SiteHeader({ minimal = false }) {
                 return (
                   <a
                     key={link.href}
-                    href={link.href}
+                    href={crossPage ? `index.html${link.href}` : link.href}
                     className={
                       isActive
                         ? `${styles.navLink} ${styles.navLinkActive}`

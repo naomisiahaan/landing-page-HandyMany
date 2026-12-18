@@ -28,12 +28,47 @@
 }
 
 .text {
-  flex: 1 1 auto;
   margin-top: var(--space-3);
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-4);
   color: var(--color-gray);
   font-size: var(--text-body);
   line-height: 1.6;
+}
+
+.benefits {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 10px;
+  margin-bottom: var(--space-6);
+  list-style: none;
+}
+
+.benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--color-navy);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.benefitIcon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  margin-top: 0;
+  border-radius: 50%;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.benefitIcon svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.2;
 }
 
 .cardCta {
