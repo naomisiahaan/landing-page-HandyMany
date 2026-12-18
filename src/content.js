@@ -109,6 +109,52 @@ export const CONTENT = {
       cta: "Gabung sebagai Teknisi",
     },
   },
+  technicianFlow: {
+    title: "Alur kerja untuk teknisi",
+    subtitle: "Dari mendaftar sampai menerima pembayaran, begini prosesnya.",
+    cta: "Gabung sebagai Teknisi",
+    groups: [
+      {
+        id: "mendaftar",
+        label: "Mendaftar",
+        start: 1,
+        steps: [
+          {
+            title: "Daftar sebagai teknisi",
+            description: "Isi data dirimu lewat aplikasi.",
+          },
+          {
+            title: "Pilih keahlian",
+            description: "Tentukan jenis layanan yang kamu kerjakan.",
+          },
+          {
+            title: "Verifikasi akun",
+            description: "Kirim data verifikasi agar akunmu bisa ditinjau.",
+          },
+        ],
+      },
+      {
+        id: "pesanan",
+        label: "Saat ada pesanan",
+        start: 4,
+        steps: [
+          {
+            title: "Terima pesanan",
+            description: "Pelanggan memesan, kamu mengonfirmasi jadwal kunjungan.",
+          },
+          {
+            title: "Datang dan kerjakan",
+            description: "Menuju lokasi sesuai jadwal, lalu kerjakan pekerjaannya.",
+          },
+          {
+            title: "Selesai dan terima bayaran",
+            description:
+              "Setelah pekerjaan disetujui, pembayaran langsung dari pelanggan, di luar aplikasi.",
+          },
+        ],
+      },
+    ],
+  },
   faq: {
     title: "Pertanyaan umum",
     items: [
@@ -151,6 +197,14 @@ export const CONTENT = {
       linkHref: "kebijakan-privasi.html",
       answerAfter: ".",
     },
+    afterData: [
+      {
+        id: "gabung-teknisi",
+        question: "Bagaimana cara bergabung sebagai teknisi?",
+        answer:
+          "Daftar lewat tombol Gabung sebagai Teknisi, pilih keahlianmu, lalu lengkapi verifikasi akun.",
+      },
+    ],
   },
   closing: {
     title: "Siap mencoba HandyMany?",
@@ -163,6 +217,7 @@ export const CONTENT = {
     extraLinks: [
       { label: "Tampilan", href: "#tampilan" },
       { label: "Pertanyaan Umum", href: "#faq" },
+      { label: "Alur Teknisi", href: "#alur-teknisi" },
     ],
     privacy:
       "Data yang kamu isi hanya dipakai untuk menghubungi kamu terkait uji coba aplikasi.",

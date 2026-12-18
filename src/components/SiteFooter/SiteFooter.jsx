@@ -1,6 +1,7 @@
 import Container from "../Container/Container.jsx";
 import { CONTENT } from "../../content.js";
 import { CONFIG } from "../../config.js";
+import { focusAnchorTarget } from "../../lib/focusSection.js";
 import styles from "./SiteFooter.module.css";
 
 function whatsappHref(value) {
@@ -10,7 +11,6 @@ function whatsappHref(value) {
 
 export default function SiteFooter({ crossPage = false }) {
   const { footer } = CONTENT;
-  const year = new Date().getFullYear();
   const prefix = crossPage ? "index.html" : "";
   const navLinks = [...CONTENT.navLinks, ...footer.extraLinks];
   const waRaw =
@@ -41,6 +41,9 @@ export default function SiteFooter({ crossPage = false }) {
                   key={link.href}
                   href={`${prefix}${link.href}`}
                   className={styles.navLink}
+                  onClick={
+                    crossPage ? undefined : () => focusAnchorTarget(link.href)
+                  }
                 >
                   {link.label}
                 </a>
@@ -69,21 +72,6 @@ export default function SiteFooter({ crossPage = false }) {
               </div>
             )}
           </div>
-        </div>
-
-        <div className={styles.bottom}>
-          <div className={styles.legal}>
-            <p className={styles.privacy}>{footer.privacy}</p>
-            <a
-              className={styles.privacyLink}
-              href={footer.privacyLinkHref}
-            >
-              {footer.privacyLinkLabel}
-            </a>
-          </div>
-          <p className={styles.copyright}>
-            © {year} {CONTENT.brand}
-          </p>
         </div>
       </Container>
     </footer>

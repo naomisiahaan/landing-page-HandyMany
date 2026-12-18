@@ -13,16 +13,22 @@ function motionAllowed() {
 }
 
 /**
- * Fade + naik 12px saat masuk viewport, sekali saja.
+ * Fade + naik 16px saat masuk viewport, sekali saja.
+ * Dengan `stagger`, anak bertanda `data-reveal-item` muncul berurutan 60ms.
  * Konten tetap terlihat bila IO tidak ada, reduced-motion, atau observer gagal (fallback 1,5 detik).
- * @param {{ children: React.ReactNode, className?: string, as?: React.ElementType }} props
+ * @param {{ children: React.ReactNode, className?: string, as?: React.ElementType, stagger?: boolean }} props
  */
-export default function Reveal({ children, className, as: Tag = "div" }) {
+export default function Reveal({
+  children,
+  className,
+  as: Tag = "div",
+  stagger = false,
+}) {
   const [animate] = useState(motionAllowed);
   const [timedOut, setTimedOut] = useState(false);
   const { ref, inView } = useInView({
-    threshold: 0.12,
-    rootMargin: "0px 0px -8% 0px",
+    threshold: 0.15,
+    rootMargin: "0px 0px -40px 0px",
     once: true,
   });
 
@@ -41,6 +47,7 @@ export default function Reveal({ children, className, as: Tag = "div" }) {
       className={classes}
       data-motion={animate ? "on" : "off"}
       data-visible={visible ? "true" : "false"}
+      data-stagger={stagger ? "" : undefined}
     >
       {children}
     </Tag>

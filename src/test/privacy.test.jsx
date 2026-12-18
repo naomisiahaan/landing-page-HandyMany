@@ -42,10 +42,8 @@ function headerAndFooterChecks() {
     expect(link.getAttribute("href")).toMatch(/^index\.html#/);
   }
   expect(
-    within(footer).getByRole("link", {
-      name: CONTENT.footer.privacyLinkLabel,
-    }),
-  ).toHaveAttribute("href", CONTENT.footer.privacyLinkHref);
+    within(footer).queryByRole("link", { name: CONTENT.footer.privacyLinkLabel }),
+  ).not.toBeInTheDocument();
 }
 
 describe("PrivacyPage", () => {

@@ -36,38 +36,38 @@ export default function AudienceSection() {
           <h2 id="audience-title" className="visually-hidden">
             {audience.hiddenTitle}
           </h2>
+        </Reveal>
 
-          <div className={styles.grid}>
-            <article className={styles.card}>
-              <h3 className={styles.title}>{audience.customers.title}</h3>
-              <p className={styles.text}>{audience.customers.text}</p>
-              <Benefits items={audience.customers.benefits} />
-              <CtaLink
-                base={CONFIG.CTA_URL}
-                eventName="klik_daftar"
-                lokasi="kartu_pelanggan"
-                className={styles.cardCta}
-              >
-                {audience.customers.cta}
-              </CtaLink>
-            </article>
+        <Reveal className={styles.grid} stagger>
+          <article className={styles.card} data-reveal-item>
+            <h3 className={styles.title}>{audience.customers.title}</h3>
+            <p className={styles.text}>{audience.customers.text}</p>
+            <Benefits items={audience.customers.benefits} />
+            <CtaLink
+              base={CONFIG.CTA_URL}
+              eventName="klik_daftar"
+              lokasi="kartu_pelanggan"
+              className={styles.cardCta}
+            >
+              {audience.customers.cta}
+            </CtaLink>
+          </article>
 
-            <article className={styles.card}>
-              <h3 className={styles.title}>{audience.technicians.title}</h3>
-              <p className={styles.text}>{audience.technicians.text}</p>
-              <Benefits items={audience.technicians.benefits} />
-              <CtaLink
-                base={CONFIG.CTA_TEKNISI_URL}
-                peran={CONFIG.PERAN_TEKNISI}
-                eventName="klik_teknisi"
-                lokasi="kartu_teknisi"
-                variant="secondary"
-                className={styles.cardCta}
-              >
-                {audience.technicians.cta}
-              </CtaLink>
-            </article>
-          </div>
+          <article className={styles.card} data-reveal-item>
+            <h3 className={styles.title}>{audience.technicians.title}</h3>
+            <p className={styles.text}>{audience.technicians.text}</p>
+            <Benefits items={audience.technicians.benefits} />
+            <CtaLink
+              base={CONFIG.CTA_TEKNISI_URL}
+              peran={CONFIG.PERAN_TEKNISI}
+              eventName="klik_teknisi"
+              lokasi="kartu_teknisi"
+              variant="secondary"
+              className={styles.cardCta}
+            >
+              {audience.technicians.cta}
+            </CtaLink>
+          </article>
         </Reveal>
       </Container>
     </Section>

@@ -15,11 +15,6 @@
   text-decoration: none;
   text-wrap: balance;
   cursor: pointer;
-  transition:
-    background-color 150ms ease,
-    border-color 150ms ease,
-    color 150ms ease,
-    box-shadow 150ms ease;
 }
 
 .primary {
@@ -60,6 +55,14 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
+
   .button:active {
     transform: translateY(1px);
   }

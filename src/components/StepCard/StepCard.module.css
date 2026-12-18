@@ -78,6 +78,18 @@
   background-color: var(--color-primary);
 }
 
+/* Konektor khusus yang menyeberang ke kelompok langkah berikutnya. */
+.item[data-connector="bridge"]::after {
+  content: "";
+  position: absolute;
+  top: 72px;
+  bottom: -112px;
+  left: 43px;
+  z-index: 1;
+  width: 2px;
+  background-color: var(--color-primary);
+}
+
 @media (min-width: 900px) {
   .item {
     padding: 28px;
@@ -91,5 +103,9 @@
     left: auto;
     width: 24px;
     height: 2px;
+  }
+
+  .item[data-connector="bridge"]::after {
+    display: none;
   }
 }

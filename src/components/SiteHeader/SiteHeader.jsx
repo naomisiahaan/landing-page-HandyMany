@@ -4,6 +4,7 @@ import CtaLink from "../Button/CtaLink.jsx";
 import { CONTENT } from "../../content.js";
 import { CONFIG } from "../../config.js";
 import { useActiveSection } from "../../lib/useActiveSection.js";
+import { focusAnchorTarget } from "../../lib/focusSection.js";
 import styles from "./SiteHeader.module.css";
 
 const SECTION_IDS = ["layanan", "cara-kerja", "untuk-teknisi"];
@@ -58,6 +59,11 @@ export default function SiteHeader({ minimal = false, crossPage = false }) {
                         : styles.navLink
                     }
                     aria-current={isActive ? "location" : undefined}
+                    onClick={
+                      crossPage
+                        ? undefined
+                        : () => focusAnchorTarget(link.href)
+                    }
                   >
                     {link.label}
                   </a>

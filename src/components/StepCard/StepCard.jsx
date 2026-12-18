@@ -6,10 +6,27 @@ import styles from "./StepCard.module.css";
  * @param {() => React.ReactElement} props.icon komponen ikon dekoratif langkah
  * @param {string} props.title
  * @param {string} props.description
+ * @param {"bridge"} [props.connector] konektor yang menyeberang ke kelompok berikutnya
+ * @param {number} [props.revealDelay] jeda animasi masuk dalam milidetik
  */
-export default function StepCard({ index, icon: Icon, title, description }) {
+export default function StepCard({
+  index,
+  icon: Icon,
+  title,
+  description,
+  connector,
+  revealDelay,
+}) {
+  const style =
+    revealDelay == null ? undefined : { "--reveal-delay": `${revealDelay}ms` };
+
   return (
-    <li className={styles.item}>
+    <li
+      className={styles.item}
+      data-reveal-item
+      data-connector={connector}
+      style={style}
+    >
       <span className={styles.number} aria-hidden="true">
         {index + 1}
       </span>

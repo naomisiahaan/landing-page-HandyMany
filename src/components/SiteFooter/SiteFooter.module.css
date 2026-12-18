@@ -1,5 +1,5 @@
 .footer {
-  padding-block: 40px 32px;
+  padding-block: 40px;
   border-top: 1px solid var(--color-border);
   background-color: var(--color-surface);
 }
@@ -56,7 +56,6 @@
   font-weight: 600;
   line-height: 1.3;
   text-decoration: none;
-  transition: color 150ms ease;
 }
 
 .navLink:hover {
@@ -96,7 +95,6 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   overflow-wrap: anywhere;
-  transition: color 150ms ease;
 }
 
 .contactLink:hover {
@@ -104,57 +102,9 @@
   text-decoration-thickness: 2px;
 }
 
-.bottom {
-  margin-top: var(--space-6);
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--color-border);
-}
-
-.legal {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 12px;
-  max-width: 64rem;
-}
-
-.privacy {
-  color: var(--color-gray);
-  font-size: var(--text-small);
-  line-height: 1.6;
-}
-
-.privacyLink {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 4px 2px;
-  border-radius: 4px;
-  color: var(--color-primary);
-  font-size: var(--text-small);
-  font-weight: 600;
-  line-height: 1.4;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  transition: color 150ms ease;
-}
-
-.privacyLink:hover {
-  color: var(--color-primary-hover);
-  text-decoration-thickness: 2px;
-}
-
-.copyright {
-  margin-top: var(--space-2);
-  color: #4e5d73;
-  font-size: var(--text-small);
-  line-height: 1.5;
-}
-
 @media (min-width: 768px) {
   .footer {
-    padding-block: 48px 32px;
+    padding-block: 48px;
   }
 
   .top {
@@ -177,22 +127,11 @@
   .contactList {
     align-items: flex-end;
   }
+}
 
-  .bottom {
-    margin-top: var(--space-8);
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--space-8);
-  }
-
-  .legal {
-    flex: 1 1 auto;
-  }
-
-  .copyright {
-    flex: 0 0 auto;
-    margin-top: 12px;
-    text-align: right;
+@media (prefers-reduced-motion: no-preference) {
+  .navLink,
+  .contactLink {
+    transition: color var(--dur-fast) var(--ease-out);
   }
 }

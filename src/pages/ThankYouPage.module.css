@@ -102,11 +102,16 @@
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
-  transition: color 150ms ease;
 }
 
 .back:hover {
   color: var(--color-primary-hover);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .back {
+    transition: color var(--dur-fast) var(--ease-out);
+  }
 }
 
 @media (min-width: 480px) {

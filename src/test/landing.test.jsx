@@ -34,7 +34,6 @@ describe("LandingPage", () => {
 
     expect(screen.getByText(CONTENT.brand, { selector: "p" })).toBeInTheDocument();
     expect(screen.getByText("Dari Batam, untuk rumah Anda.")).toBeInTheDocument();
-    expect(screen.getByText(CONTENT.footer.privacy)).toBeInTheDocument();
   });
 
   it("merender 8 layanan berurutan dengan keterangan persis", () => {
@@ -122,9 +121,13 @@ describe("LandingPage", () => {
 
   it("mengarahkan tautan teknisi ke CTA_TEKNISI_URL dengan peran teknisi", () => {
     render(<LandingPage />);
+    const audienceLinks = screen.getAllByRole("link", {
+      name: "Gabung sebagai Teknisi",
+    });
+    expect(audienceLinks).toHaveLength(2);
     const links = [
       screen.getByRole("link", { name: "Saya teknisi, ingin bergabung" }),
-      screen.getByRole("link", { name: "Gabung sebagai Teknisi" }),
+      ...audienceLinks,
     ];
     const expectedBase = new URL(CONFIG.CTA_TEKNISI_URL);
     for (const link of links) {
@@ -196,6 +199,7 @@ describe("LandingPage", () => {
       "Untuk Teknisi",
       "Tampilan",
       "Pertanyaan Umum",
+      "Alur Teknisi",
     ]);
     for (const link of footerLinks) {
       const id = link.getAttribute("href").slice(1);
@@ -203,8 +207,10 @@ describe("LandingPage", () => {
     }
     const footer = screen.getByRole("contentinfo");
     expect(
-      within(footer).getByRole("link", { name: "Kebijakan Privasi" }),
-    ).toHaveAttribute("href", "kebijakan-privasi.html");
+      within(footer).queryByRole("link", { name: "Kebijakan Privasi" }),
+    ).not.toBeInTheDocument();
+    expect(footer).not.toHaveTextContent(CONTENT.footer.privacy);
+    expect(footer).not.toHaveTextContent(`© ${new Date().getFullYear()}`);
     expect(footer).toBeInTheDocument();
   });
 
@@ -225,7 +231,17 @@ describe("LandingPage", () => {
       "Untuk siapa HandyMany",
       "Untuk Pelanggan",
       "Untuk Teknisi",
+      "Alur kerja untuk teknisi",
+      "Daftar sebagai teknisi",
+      "Pilih keahlian",
+      "Verifikasi akun",
+      "Terima pesanan",
+      "Datang dan kerjakan",
+      "Selesai dan terima bayaran",
       "Pertanyaan umum",
+      ...CONTENT.faq.items.map((item) => item.question),
+      CONTENT.faq.data.question,
+      ...CONTENT.faq.afterData.map((item) => item.question),
       "Siap mencoba HandyMany?",
     ]);
     let previousLevel = 0;
@@ -263,7 +279,7 @@ describe("LandingPage", () => {
     expect(heroImage).not.toHaveAttribute("loading", "lazy");
 
     const svgs = Array.from(document.querySelectorAll("svg"));
-    expect(svgs).toHaveLength(17);
+    expect(svgs).toHaveLength(23);
     for (const svg of svgs) {
       expect(svg).toHaveAttribute("aria-hidden", "true");
       expect(svg).toHaveAttribute("focusable", "false");

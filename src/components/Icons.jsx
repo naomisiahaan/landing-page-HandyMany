@@ -140,6 +140,60 @@ export function CheckIcon() {
   );
 }
 
+export function UserFormIcon() {
+  return (
+    <Icon>
+      <rect x="4" y="3" width="16" height="18" rx="2" />
+      <circle cx="9" cy="9" r="2" />
+      <path d="M6.5 15a3 3 0 0 1 5 0" />
+      <path d="M14 8h3" />
+      <path d="M14 12h3" />
+      <path d="M7 17h10" />
+    </Icon>
+  );
+}
+
+export function ChecklistIcon() {
+  return (
+    <Icon>
+      <path d="m4 7 1.5 1.5L8 6" />
+      <path d="M11 7h9" />
+      <path d="m4 12 1.5 1.5L8 11" />
+      <path d="M11 12h9" />
+      <path d="m4 17 1.5 1.5L8 16" />
+      <path d="M11 17h9" />
+    </Icon>
+  );
+}
+
+export function ShieldCheckIcon() {
+  return (
+    <Icon>
+      <path d="M12 3 5 6v5c0 4.4 2.9 8 7 10 4.1-2 7-5.6 7-10V6l-7-3Z" />
+      <path d="m9 12 2 2 4-4" />
+    </Icon>
+  );
+}
+
+export function MessageIcon() {
+  return (
+    <Icon>
+      <path d="M4 5h16v11H9l-5 4V5Z" />
+      <path d="M8 9h8" />
+      <path d="M8 12h5" />
+    </Icon>
+  );
+}
+
+export function MapPinIcon() {
+  return (
+    <Icon>
+      <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </Icon>
+  );
+}
+
 /** @type {Record<string, () => React.ReactElement>} */
 export const SERVICE_ICONS = {
   ac: AirConditionerIcon,
@@ -154,3 +208,13 @@ export const SERVICE_ICONS = {
 
 /** @type {Array<() => React.ReactElement>} */
 export const STEP_ICONS = [SearchIcon, CalendarClockIcon, CashIcon];
+
+/** @type {Array<() => React.ReactElement>} */
+export const TECHNICIAN_FLOW_ICONS = [
+  UserFormIcon,
+  ChecklistIcon,
+  ShieldCheckIcon,
+  MessageIcon,
+  MapPinIcon,
+  CashIcon,
+];

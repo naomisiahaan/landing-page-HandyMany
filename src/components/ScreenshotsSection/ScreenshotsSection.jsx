@@ -7,6 +7,7 @@ import {
   availableExtension,
   screenshotSrc,
 } from "../../lib/screenshots.js";
+import { useInView } from "../../lib/useInView.js";
 import styles from "./ScreenshotsSection.module.css";
 
 const GALLERY = SCREENSHOTS.gallery;
@@ -24,12 +25,27 @@ function GalleryItem({ item }) {
   const [stage, setStage] = useState(() =>
     availableExtension(item.id) ? "asset" : "placeholder",
   );
+  const { ref, inView } = useInView({
+    threshold: 0,
+    rootMargin: "0px",
+    once: false,
+  });
   const ext = availableExtension(item.id);
 
   return (
-    <li className={styles.item}>
+    <li
+      ref={ref}
+      className={styles.item}
+      data-reveal-item
+      data-active={inView ? "true" : "false"}
+    >
       <figure className={styles.figure}>
         <div className={styles.frame}>
+          <span
+            className={styles.shadow}
+            aria-hidden="true"
+            data-active={inView ? "true" : "false"}
+          />
           {stage === "asset" && ext ? (
             <img
               className={styles.image}
@@ -158,7 +174,9 @@ export default function ScreenshotsSection() {
             </h2>
             <p className={styles.subtitle}>{screenshots.subtitle}</p>
           </div>
+        </Reveal>
 
+        <Reveal stagger>
           <div
             className={styles.carousel}
             role="region"

@@ -18,17 +18,17 @@ export default function HowItWorks() {
           <h2 id="how-title" className={styles.title}>
             {CONTENT.howItWorks.title}
           </h2>
-          <ol className={styles.list}>
-            {CONTENT.howItWorks.steps.map((step, index) => (
-              <StepCard
-                key={step.title}
-                index={index}
-                icon={STEP_ICONS[index]}
-                title={step.title}
-                description={step.description}
-              />
-            ))}
-          </ol>
+        </Reveal>
+        <Reveal as="ol" className={styles.list} stagger>
+          {CONTENT.howItWorks.steps.map((step, index) => (
+            <StepCard
+              key={step.title}
+              index={index}
+              icon={STEP_ICONS[index]}
+              title={step.title}
+              description={step.description}
+            />
+          ))}
         </Reveal>
       </Container>
     </Section>

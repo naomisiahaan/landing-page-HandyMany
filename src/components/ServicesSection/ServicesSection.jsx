@@ -14,16 +14,16 @@ export default function ServicesSection() {
           <h2 id="services-title" className={styles.title}>
             {CONTENT.services.title}
           </h2>
-          <ul className={styles.grid}>
-            {CONTENT.services.items.map((item) => (
-              <ServiceCard
-                key={item.id}
-                icon={SERVICE_ICONS[item.id]}
-                label={item.label}
-                description={item.description}
-              />
-            ))}
-          </ul>
+        </Reveal>
+        <Reveal as="ul" className={styles.grid} stagger>
+          {CONTENT.services.items.map((item) => (
+            <ServiceCard
+              key={item.id}
+              icon={SERVICE_ICONS[item.id]}
+              label={item.label}
+              description={item.description}
+            />
+          ))}
         </Reveal>
       </Container>
     </Section>

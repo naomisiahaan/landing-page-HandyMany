@@ -13,9 +13,14 @@
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
-  transition:
-    color 150ms ease,
-    text-decoration-color 150ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .textLink {
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      text-decoration-color var(--dur-fast) var(--ease-out);
+  }
 }
 
 .textLink:hover {

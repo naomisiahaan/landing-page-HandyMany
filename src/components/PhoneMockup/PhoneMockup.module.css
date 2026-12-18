@@ -37,12 +37,39 @@
   height: 540px;
 }
 
+.parallax {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+}
+
 .phone {
   position: relative;
   z-index: 1;
   width: clamp(252px, 68vw, 335px);
   max-width: 100%;
   filter: drop-shadow(0 14px 14px rgba(21, 43, 67, 0.16));
+}
+
+.shadow {
+  position: absolute;
+  right: 0;
+  bottom: 13%;
+  left: 0;
+  z-index: 0;
+  width: min(58%, 210px);
+  height: 22px;
+  margin-inline: auto;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(21, 43, 67, 0.3),
+    rgba(21, 43, 67, 0)
+  );
+  opacity: 0.5;
+  pointer-events: none;
+  transform: scale(1);
 }
 
 .phone[data-mode="asset"] {
@@ -102,18 +129,104 @@
     padding: 56px 32px;
   }
 }
-
 @media (prefers-reduced-motion: no-preference) {
-  .phone {
-    animation: float 6s ease-in-out infinite alternate;
+  .phone,
+  .shadow,
+  .ring {
+    animation-play-state: paused;
   }
 
-  @keyframes float {
-    from {
-      transform: translateY(0);
+  .phone {
+    animation: phone-float 5.6s ease-in-out infinite -1.2s;
+  }
+
+  .shadow {
+    animation: phone-shadow 5.6s ease-in-out infinite -1.2s;
+  }
+
+  .ring {
+    animation: ring-pulse 9s ease-in-out infinite;
+  }
+
+  .ringMid {
+    animation-delay: -3s;
+  }
+
+  .ringOuter {
+    animation-delay: -6s;
+  }
+
+  .phone[data-active="true"],
+  .shadow[data-active="true"],
+  .rings[data-active="true"] .ring {
+    animation-play-state: running;
+  }
+
+  .phone[data-active="true"] {
+    will-change: transform;
+  }
+
+  .shadow[data-active="true"] {
+    will-change: transform, opacity;
+  }
+
+  .rings[data-active="true"] .ring {
+    will-change: transform, opacity;
+  }
+
+  @keyframes phone-float {
+    0%,
+    100% {
+      transform: translateY(-8px);
     }
-    to {
-      transform: translateY(-6px);
+
+    50% {
+      transform: translateY(8px);
+    }
+  }
+
+  @keyframes phone-shadow {
+    0%,
+    100% {
+      opacity: 0.32;
+      transform: scale(0.9);
+    }
+
+    50% {
+      opacity: 0.55;
+      transform: scale(1.06);
+    }
+  }
+
+  @keyframes ring-pulse {
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: scale(1);
+    }
+
+    50% {
+      opacity: 0.85;
+      transform: scale(1.03);
+    }
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .parallax {
+      animation: hero-parallax linear both;
+      animation-timeline: view();
+    }
+
+    @keyframes hero-parallax {
+      from {
+        transform: translateY(12px);
+      }
+
+      to {
+        transform: translateY(-12px);
+      }
     }
   }
 }

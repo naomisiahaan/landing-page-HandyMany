@@ -125,72 +125,103 @@ describe("ScreenshotsSection", () => {
 });
 
 describe("FaqSection", () => {
-  it("merender enam pertanyaan tertutup dengan urutan dan teks persis", () => {
+  const faqItems = () => [
+    ...CONTENT.faq.items,
+    CONTENT.faq.data,
+    ...CONTENT.faq.afterData,
+  ];
+
+  it("merender tujuh pertanyaan tertutup sebagai tombol ber-aria", () => {
     render(<LandingPage />);
     const section = document.getElementById("faq");
     expect(
       within(section).getByRole("heading", { level: 2, name: "Pertanyaan umum" }),
     ).toBeInTheDocument();
 
-    const details = Array.from(section.querySelectorAll("details"));
-    expect(details).toHaveLength(6);
-    expect(details.map((item) => item.open)).toEqual([
-      false,
-      false,
-      false,
-      false,
-      false,
-      false,
-    ]);
+    const buttons = within(section).getAllByRole("button");
+    const expectedQuestions = faqItems().map((item) => item.question);
+    expect(buttons).toHaveLength(7);
 
-    const expectedQuestions = [
-      ...CONTENT.faq.items.map((item) => item.question),
-      CONTENT.faq.data.question,
-    ];
-    details.forEach((detail, index) => {
-      expect(detail.querySelector("summary")).toHaveTextContent(
-        expectedQuestions[index],
-      );
+    buttons.forEach((button, index) => {
+      expect(button.closest("h3")).toBeInTheDocument();
+      expect(button).toHaveAttribute("aria-expanded", "false");
+      expect(button).toHaveAttribute("id", `faq-${index}-btn`);
+      expect(button).toHaveAttribute("aria-controls", `faq-${index}-panel`);
+      expect(button).toHaveTextContent(expectedQuestions[index]);
+
+      const panel = document.getElementById(button.getAttribute("aria-controls"));
+      expect(panel).toBeInTheDocument();
+      expect(panel).toHaveAttribute("role", "region");
+      expect(panel).toHaveAttribute("aria-labelledby", `faq-${index}-btn`);
+      expect(panel).toHaveAttribute("inert");
+      expect(panel).toHaveAttribute("aria-hidden", "true");
     });
   });
 
   it("membuka dan menutup dengan klik serta keyboard Enter dan Spasi", async () => {
     const user = userEvent.setup();
     render(<LandingPage />);
-    const details = document.querySelector("#faq details");
-    const summary = details.querySelector("summary");
+    const section = document.getElementById("faq");
+    const button = within(section).getAllByRole("button")[0];
+    const panel = document.getElementById("faq-0-panel");
 
-    fireEvent.click(summary);
-    expect(details.open).toBe(true);
-    expect(within(details).getByText(CONTENT.faq.items[0].answer)).toBeInTheDocument();
-    fireEvent.click(summary);
-    expect(details.open).toBe(false);
+    fireEvent.click(button);
+    expect(button).toHaveAttribute("aria-expanded", "true");
+    expect(panel).not.toHaveAttribute("inert");
+    expect(panel).not.toHaveAttribute("aria-hidden");
+    expect(within(panel).getByText(faqItems()[0].answer)).toBeInTheDocument();
 
-    summary.focus();
+    fireEvent.click(button);
+    expect(button).toHaveAttribute("aria-expanded", "false");
+    expect(panel).toHaveAttribute("inert");
+
+    button.focus();
     await user.keyboard("{Enter}");
-    expect(details.open).toBe(true);
+    expect(button).toHaveAttribute("aria-expanded", "true");
     await user.keyboard("{Enter}");
-    expect(details.open).toBe(false);
+    expect(button).toHaveAttribute("aria-expanded", "false");
 
     await user.keyboard(" ");
-    expect(details.open).toBe(true);
+    expect(button).toHaveAttribute("aria-expanded", "true");
     await user.keyboard(" ");
-    expect(details.open).toBe(false);
+    expect(button).toHaveAttribute("aria-expanded", "false");
   });
 
-  it("menampilkan jawaban data dengan tautan ke kebijakan privasi", () => {
+  it("mengizinkan beberapa panel terbuka sekaligus", () => {
     render(<LandingPage />);
-    const details = document.querySelectorAll("#faq details")[5];
-    const summary = details.querySelector("summary");
-    fireEvent.click(summary);
-    expect(details.open).toBe(true);
+    const buttons = within(document.getElementById("faq")).getAllByRole("button");
 
-    const { data } = CONTENT.faq;
-    expect(details).toHaveTextContent(data.answerBefore);
-    expect(details).toHaveTextContent(data.answerAfter);
-    const link = within(details).getByRole("link", {
-      name: data.linkLabel,
-    });
+    fireEvent.click(buttons[0]);
+    fireEvent.click(buttons[2]);
+    expect(buttons[0]).toHaveAttribute("aria-expanded", "true");
+    expect(buttons[1]).toHaveAttribute("aria-expanded", "false");
+    expect(buttons[2]).toHaveAttribute("aria-expanded", "true");
+    expect(document.getElementById("faq-0-panel")).not.toHaveAttribute("inert");
+    expect(document.getElementById("faq-2-panel")).not.toHaveAttribute("inert");
+
+    fireEvent.click(buttons[0]);
+    expect(buttons[0]).toHaveAttribute("aria-expanded", "false");
+    expect(buttons[2]).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("tidak membuat tautan panel tertutup dapat difokus dan menampilkan jawaban data persis", () => {
+    render(<LandingPage />);
+    const buttons = within(document.getElementById("faq")).getAllByRole("button");
+    const data = CONTENT.faq.data;
+    const button = buttons[5];
+    const panel = document.getElementById(button.getAttribute("aria-controls"));
+    const link = within(panel).getByRole("link", { hidden: true });
+    expect(link).toHaveTextContent(data.linkLabel);
+
+    expect(button).toHaveTextContent(data.question);
+    expect(panel).toHaveAttribute("inert");
+    expect(link).toHaveAttribute("tabindex", "-1");
+
+    fireEvent.click(button);
+    expect(panel).not.toHaveAttribute("inert");
+    expect(panel).toHaveTextContent(data.answerBefore);
+    expect(panel).toHaveTextContent(data.answerAfter);
+    expect(link).not.toHaveAttribute("tabindex");
     expect(link).toHaveAttribute("href", data.linkHref);
   });
 });
@@ -222,14 +253,15 @@ describe("SiteFooter", () => {
     expect(email).toHaveAttribute("href", "mailto:halo@handymany.id");
   });
 
-  it("menampilkan hak cipta dengan tahun berjalan dan tautan privasi", () => {
+  it("tidak menampilkan baris hak cipta dan tautan privasi di footer", () => {
     render(<SiteFooter />);
     expect(
-      screen.getByText(`© ${new Date().getFullYear()} HandyMany`),
-    ).toBeInTheDocument();
+      screen.queryByText(`© ${new Date().getFullYear()} HandyMany`),
+    ).not.toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: CONTENT.footer.privacyLinkLabel }),
-    ).toHaveAttribute("href", CONTENT.footer.privacyLinkHref);
+      screen.queryByRole("link", { name: CONTENT.footer.privacyLinkLabel }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText(CONTENT.footer.privacy)).not.toBeInTheDocument();
   });
 
   it("mengarahkan tautan anchor footer ke index.html pada halaman lain", () => {
@@ -238,8 +270,5 @@ describe("SiteFooter", () => {
     for (const link of within(nav).getAllByRole("link")) {
       expect(link.getAttribute("href")).toMatch(/^index\.html#/);
     }
-    expect(
-      screen.getByRole("link", { name: CONTENT.footer.privacyLinkLabel }),
-    ).toHaveAttribute("href", CONTENT.footer.privacyLinkHref);
   });
 });

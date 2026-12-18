@@ -4,7 +4,15 @@
   z-index: 50;
   background-color: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
-  transition: box-shadow 200ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header {
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
 }
 
 @supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
@@ -12,6 +20,10 @@
     background-color: rgba(255, 255, 255, 0.86);
     -webkit-backdrop-filter: saturate(1.2) blur(8px);
     backdrop-filter: saturate(1.2) blur(8px);
+  }
+
+  .scrolled {
+    background-color: rgba(255, 255, 255, 0.96);
   }
 }
 
@@ -80,7 +92,6 @@
   line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
-  transition: color 150ms ease;
 }
 
 .navLink:hover {
@@ -98,7 +109,6 @@
   background-color: currentColor;
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 150ms ease;
 }
 
 .navLink:hover::after,
@@ -123,5 +133,19 @@
     align-items: center;
     gap: 4px;
     margin-left: var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .navLink {
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .navLink::after {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .skipLink {
+    transition: transform var(--dur-fast) var(--ease-out);
   }
 }

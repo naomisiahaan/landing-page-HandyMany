@@ -8,7 +8,7 @@ import styles from "./ServiceCard.module.css";
  */
 export default function ServiceCard({ icon: Icon, label, description }) {
   return (
-    <li className={styles.card}>
+    <li className={styles.card} data-reveal-item>
       <span className={styles.iconBox}>
         <Icon />
       </span>
