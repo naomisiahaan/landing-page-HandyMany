@@ -7,7 +7,7 @@ import {
 } from "../lib/cta.js";
 import { CONFIG } from "../config.js";
 
-const BASE = "https://forms.gle/GANTI_INI";
+const BASE = "https://example.com/daftar";
 
 describe("getUtmParams", () => {
   it("hanya mengambil lima kunci UTM yang diizinkan", () => {
@@ -74,7 +74,11 @@ describe("buildCtaUrl", () => {
 
   it("menambahkan parameter peran polos bila FORM_ENTRY_PERAN null", () => {
     const url = new URL(
-      buildCtaUrl(BASE, { peran: "Teknisi", search: "?utm_source=ig" }),
+      buildCtaUrl(BASE, {
+        peran: "Teknisi",
+        search: "?utm_source=ig",
+        config: { ...CONFIG, FORM_ENTRY_PERAN: null },
+      }),
     );
     expect(url.searchParams.get("peran")).toBe("Teknisi");
     expect(url.searchParams.get("utm_source")).toBe("ig");
@@ -116,21 +120,15 @@ describe("buildCtaUrl", () => {
     expect(buildCtaUrl("", { search: "?utm_source=ig" })).toBe("");
   });
 
-  it("tidak error dan tetap berfungsi dengan URL placeholder", () => {
-    expect(() =>
-      buildCtaUrl("https://forms.gle/GANTI_INI", {
-        peran: "Teknisi",
+  it("mendukung URL relatif root dan mempertahankan path serta parameter", () => {
+    expect(
+      buildCtaUrl("/pre-register.html?peran=Mitra", {
         search: "?utm_source=ig",
       }),
-    ).not.toThrow();
-    const url = new URL(
-      buildCtaUrl("https://forms.gle/GANTI_INI", {
-        peran: "Teknisi",
-        search: "?utm_source=ig",
-      }),
-    );
-    expect(url.pathname).toBe("/GANTI_INI");
-    expect(url.searchParams.get("peran")).toBe("Teknisi");
+    ).toBe("/pre-register.html?peran=Mitra&utm_source=ig");
+    expect(
+      buildCtaUrl("pre-register.html", { search: "?utm_source=ig" }),
+    ).toBe("pre-register.html?utm_source=ig");
   });
 
   it("menghitung UTM dari window.location.search bila search tidak diberikan", () => {

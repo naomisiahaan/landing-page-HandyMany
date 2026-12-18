@@ -1,10 +1,13 @@
+
 import Container from "../Container/Container.jsx";
 import Section from "../Section/Section.jsx";
 import CtaLink from "../Button/CtaLink.jsx";
-import PhoneMockup from "../PhoneMockup/PhoneMockup.jsx";
 import { CONTENT } from "../../content.js";
 import { CONFIG } from "../../config.js";
 import styles from "./Hero.module.css";
+
+import gambarPengguna from "../../assets/15 – Beranda Pengguna.png";
+import gambarTeknisi from "../../assets/61 · Dashboard Penyedia — Gratis.png";
 
 export default function Hero() {
   return (
@@ -45,7 +48,19 @@ export default function Hero() {
         </div>
 
         <div className={styles.mockup}>
-          <PhoneMockup />
+          <div className={`${styles.phone} ${styles.phoneUser}`}>
+            <img
+              src={gambarPengguna}
+              alt="Tampilan beranda aplikasi HandyMany untuk pengguna jasa"
+            />
+          </div>
+
+          <div className={`${styles.phone} ${styles.phoneTechnician}`}>
+            <img
+              src={gambarTeknisi}
+              alt="Tampilan dashboard aplikasi HandyMany untuk teknisi"
+            />
+          </div>
         </div>
       </Container>
     </Section>

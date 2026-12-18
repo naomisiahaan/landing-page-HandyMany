@@ -1,3 +1,4 @@
+
 /**
  * Semua ikon SVG inline. Dekoratif: aria-hidden dan focusable="false".
  * @param {{ children: React.ReactNode, className?: string }} props
@@ -136,6 +137,42 @@ export function CheckIcon() {
   return (
     <Icon>
       <path d="M20 6 9 17l-5-5" />
+    </Icon>
+  );
+}
+
+export function CheckCircleIcon() {
+  return (
+    <Icon>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8.5 12 2.5 2.5 4.5-5" />
+    </Icon>
+  );
+}
+
+export function MenuIcon() {
+  return (
+    <Icon>
+      <path d="M4 7h16" />
+      <path d="M4 12h16" />
+      <path d="M4 17h16" />
+    </Icon>
+  );
+}
+
+export function CloseIcon() {
+  return (
+    <Icon>
+      <path d="M6 6l12 12" />
+      <path d="M18 6 6 18" />
+    </Icon>
+  );
+}
+
+export function ChevronDownIcon({ className }) {
+  return (
+    <Icon className={className}>
+      <path d="m6 9 6 6 6-6" />
     </Icon>
   );
 }

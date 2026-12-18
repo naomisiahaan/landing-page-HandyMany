@@ -20,6 +20,7 @@ import styles from "./Button.module.css";
  */
 export default function Button({
   href,
+  type = "button",
   variant = "primary",
   size = "md",
   fullWidth = false,
@@ -40,6 +41,20 @@ export default function Button({
   ]
     .filter(Boolean)
     .join(" ");
+
+  if (href == null) {
+    return (
+      <button
+        type={type}
+        className={classes}
+        onClick={onClick}
+        aria-label={ariaLabel}
+        {...rest}
+      >
+        {children}
+      </button>
+    );
+  }
 
   return (
     <a
