@@ -1,3 +1,4 @@
+
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -10,6 +11,7 @@ describe("HTML statis", () => {
   const thanks = read("terima-kasih.html");
   const privacy = read("kebijakan-privasi.html");
   const notFound = read("404.html");
+  const preRegister = read("pre-register.html");
 
   it("index.html memuat meta SEO, bahasa, dan noscript", () => {
     expect(index).toContain('<html lang="id">');
@@ -23,7 +25,9 @@ describe("HTML statis", () => {
     expect(index).toContain("Pilih teknisi, atur jadwal kunjungan");
     expect(index).toContain("Versi uji coba untuk Android.");
     expect(index).toContain("<noscript>");
-    expect(index).toContain('href="https://forms.gle/GANTI_INI"');
+    expect(index).toContain('href="/pre-register.html"');
+    expect(index).not.toContain("GANTI_INI");
+    expect(index).not.toContain("forms.gle");
     expect(index).toContain('<div id="root"></div>');
     expect(index).not.toContain("og:image");
   });
@@ -60,10 +64,20 @@ describe("HTML statis", () => {
     expect(notFound).not.toContain("<script");
   });
 
+  it("pre-register.html noindex dan memakai entri terpisah", () => {
+    expect(preRegister).toContain('<html lang="id">');
+    expect(preRegister).toContain('<meta name="robots" content="noindex" />');
+    expect(preRegister).toContain('<meta name="theme-color" content="#0B63CE" />');
+    expect(preRegister).toContain('src="/src/preregister.jsx"');
+    expect(preRegister).not.toContain("GANTI_INI");
+    expect(preRegister).toContain('<div id="root"></div>');
+  });
+
   it("robots.txt dan sitemap.xml tersedia di public", () => {
     const robots = read("public/robots.txt");
     expect(robots).toContain("Allow: /");
     expect(robots).toContain("Sitemap:");
+
     const sitemap = read("public/sitemap.xml");
     expect(sitemap).toContain("<urlset");
     expect((sitemap.match(/<url>/g) ?? []).length).toBe(2);

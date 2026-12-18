@@ -1,3 +1,4 @@
+
 /**
  * Semua ikon SVG inline. Dekoratif: aria-hidden dan focusable="false".
  * @param {{ children: React.ReactNode, className?: string }} props
@@ -140,6 +141,42 @@ export function CheckIcon() {
   );
 }
 
+export function CheckCircleIcon() {
+  return (
+    <Icon>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8.5 12 2.5 2.5 4.5-5" />
+    </Icon>
+  );
+}
+
+export function MenuIcon() {
+  return (
+    <Icon>
+      <path d="M4 7h16" />
+      <path d="M4 12h16" />
+      <path d="M4 17h16" />
+    </Icon>
+  );
+}
+
+export function CloseIcon() {
+  return (
+    <Icon>
+      <path d="M6 6l12 12" />
+      <path d="M18 6 6 18" />
+    </Icon>
+  );
+}
+
+export function ChevronDownIcon({ className }) {
+  return (
+    <Icon className={className}>
+      <path d="m6 9 6 6 6-6" />
+    </Icon>
+  );
+}
+
 export function UserFormIcon() {
   return (
     <Icon>
@@ -194,6 +231,36 @@ export function MapPinIcon() {
   );
 }
 
+export function PhoneIcon() {
+  return (
+    <Icon>
+      <rect x="7" y="2.5" width="10" height="19" rx="2" />
+      <path d="M11 18.5h2" />
+    </Icon>
+  );
+}
+
+export function ReceiptIcon() {
+  return (
+    <Icon>
+      <path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5V3Z" />
+      <path d="M9 8h6" />
+      <path d="M9 12h6" />
+      <path d="M9 16h3" />
+    </Icon>
+  );
+}
+
+export function DownloadIcon() {
+  return (
+    <Icon>
+      <path d="M12 3v12" />
+      <path d="m7 10 5 5 5-5" />
+      <path d="M4 18v3h16v-3" />
+    </Icon>
+  );
+}
+
 /** @type {Record<string, () => React.ReactElement>} */
 export const SERVICE_ICONS = {
   ac: AirConditionerIcon,
@@ -217,4 +284,15 @@ export const TECHNICIAN_FLOW_ICONS = [
   MessageIcon,
   MapPinIcon,
   CashIcon,
+];
+
+/** @type {Array<() => React.ReactElement>} */
+export const FAQ_ICONS = [
+  PhoneIcon,
+  CashIcon,
+  MapPinIcon,
+  ReceiptIcon,
+  DownloadIcon,
+  ShieldCheckIcon,
+  WrenchIcon,
 ];

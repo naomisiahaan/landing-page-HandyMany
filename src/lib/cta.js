@@ -67,33 +67,47 @@ export function getUtmParams(search) {
  */
 export function buildCtaUrl(base, options = {}) {
   const { peran, config = CONFIG, search } = options;
+  if (!base) return base;
   let url;
+  let relativePath = null;
   try {
     url = new URL(base);
   } catch {
-    return base;
+    if (/\s/.test(base)) return base;
+    const fallback =
+      typeof window !== "undefined" && window.location?.href
+        ? window.location.href
+        : "http://localhost/";
+    try {
+      url = new URL(base, fallback);
+      relativePath = base.split(/[?#]/, 1)[0];
+    } catch {
+      return base;
+    }
   }
 
   const utm = getUtmParams(search);
   const params = url.searchParams;
 
+  const isRelative = relativePath !== null;
+
   for (const key of UTM_KEYS) {
     if (!(key in utm)) continue;
-    if (key === "utm_source" && config.FORM_ENTRY_SUMBER) {
+    if (key === "utm_source" && config.FORM_ENTRY_SUMBER && !isRelative) {
       params.set(config.FORM_ENTRY_SUMBER, utm[key]);
     } else {
       params.set(key, utm[key]);
     }
   }
 
-  if (config.FORM_ENTRY_SUMBER) {
+  if (config.FORM_ENTRY_SUMBER && !isRelative) {
     params.set(config.FORM_ENTRY_SUMBER, utm.utm_source || "langsung");
   }
 
   if (peran) {
     const cleanPeran = sanitizeUtmValue(String(peran));
     if (cleanPeran) {
-      if (config.FORM_ENTRY_PERAN) {
+      if (config.FORM_ENTRY_PERAN && !isRelative) {
         params.set(config.FORM_ENTRY_PERAN, cleanPeran);
       } else {
         params.set("peran", cleanPeran);
@@ -101,5 +115,8 @@ export function buildCtaUrl(base, options = {}) {
     }
   }
 
+  if (relativePath !== null) {
+    return `${relativePath}${url.search}${url.hash}`;
+  }
   return url.toString();
 }

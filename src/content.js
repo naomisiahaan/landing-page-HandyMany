@@ -157,6 +157,17 @@ export const CONTENT = {
   },
   faq: {
     title: "Pertanyaan umum",
+    badge: "FAQ",
+    subtitle: "Jawaban singkat seputar versi uji coba HandyMany.",
+    help: {
+      title: "Masih ada pertanyaan?",
+      contactText: "Tanyakan langsung kepada kami.",
+      fallbackText:
+        "Daftar sekarang, kami hubungi kamu saat versi uji coba siap dipakai.",
+      whatsappCta: "Hubungi lewat WhatsApp",
+      emailCta: "Kirim email",
+      fallbackCta: "Daftar Sekarang",
+    },
     items: [
       {
         id: "siap-dipakai",
