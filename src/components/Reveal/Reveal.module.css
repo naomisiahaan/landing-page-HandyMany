@@ -1,0 +1,24 @@
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal[data-motion="on"] {
+  transition:
+    opacity 400ms ease,
+    transform 400ms ease;
+}
+
+.reveal[data-motion="on"][data-visible="false"] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal[data-motion="on"][data-visible="false"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

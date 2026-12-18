@@ -1,0 +1,42 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+  min-height: 132px;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.iconBox {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: var(--radius-icon);
+  background-color: var(--color-chip-bg);
+  color: var(--color-primary);
+}
+
+.iconBox svg {
+  width: 22px;
+  height: 22px;
+}
+
+.label {
+  color: var(--color-navy);
+  font-size: var(--text-label);
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 1100px) {
+  .card {
+    padding: 20px;
+  }
+}
