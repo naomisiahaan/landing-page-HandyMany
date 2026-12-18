@@ -157,11 +157,14 @@ describe("TechnicianFlowSection", () => {
     );
 
     const url = new URL(cta.href);
-    const expectedBase = new URL(CONFIG.CTA_TEKNISI_URL);
+    const expectedBase = new URL(
+      CONFIG.CTA_TEKNISI_URL,
+      window.location.origin,
+    );
     expect(url.origin + url.pathname).toBe(
       expectedBase.origin + expectedBase.pathname,
     );
-    expect(url.searchParams.get("peran")).toBe(CONFIG.PERAN_TEKNISI);
+    expect(url.searchParams.get("peran") || url.searchParams.get(CONFIG.FORM_ENTRY_PERAN)).toBe(CONFIG.PERAN_TEKNISI);
     expect(url.searchParams.get("utm_source")).toBe("ig");
     expect(url.searchParams.get("utm_medium")).toBe("ads");
     expect(url.searchParams.get("utm_campaign")).toBe("launch");

@@ -1,8 +1,8 @@
 .main {
   display: flex;
   align-items: center;
-  min-height: calc(100vh - var(--nav-height));
-  padding-block: 40px 56px;
+  min-height: 100vh;
+  padding-block: calc(var(--header-h) + var(--header-clearance)) 56px;
   background-color: var(--color-bg);
 }
 
@@ -122,7 +122,7 @@
 
 @media (min-width: 768px) {
   .main {
-    padding-block: 64px 80px;
+    padding-block: calc(var(--header-h) + var(--header-clearance)) 80px;
   }
 
   .card {

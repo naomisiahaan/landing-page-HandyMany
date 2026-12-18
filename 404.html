@@ -15,6 +15,14 @@
         --color-bg: #f0f6ff;
         --color-border: #dce6f5;
         --color-gray: #4e5d73;
+        --color-cta: #f97316;
+        --color-cta-text: #152b43;
+        --header-top: 10px;
+        --header-height: 58px;
+        --header-side-gap: 12px;
+        --header-pad-x: 12px;
+        --header-h: calc(var(--header-top) + var(--header-height));
+        --header-clearance: 24px;
       }
 
       *,
@@ -28,11 +36,122 @@
         place-items: center;
         min-height: 100vh;
         margin: 0;
-        padding: 24px 16px;
+        padding: calc(var(--header-h) + var(--header-clearance)) 16px 24px;
         background-color: var(--color-bg);
         color: var(--color-navy);
         font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
         line-height: 1.6;
+      }
+
+      .site-header {
+        position: fixed;
+        top: var(--header-top);
+        right: 0;
+        left: 0;
+        z-index: 50;
+        padding-inline: var(--header-side-gap);
+        pointer-events: none;
+      }
+
+      .capsule {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px 8px;
+        max-width: 1200px;
+        min-height: var(--header-height);
+        margin-inline: auto;
+        padding: 4px var(--header-pad-x);
+        border: 1px solid var(--color-border);
+        border-radius: 999px;
+        background-color: #ffffff;
+        box-shadow:
+          0 1px 2px rgba(21, 43, 67, 0.05),
+          0 6px 20px rgba(21, 43, 67, 0.08);
+        pointer-events: auto;
+      }
+
+      .site-brand,
+      .header-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        border-radius: 8px;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .site-brand {
+        color: var(--color-primary);
+        font-size: clamp(1rem, 5.2vw, 1.125rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+
+      .header-cta {
+        flex: 0 0 auto;
+        margin-left: auto;
+        padding: 8px;
+        border-radius: 999px;
+        background-color: var(--color-cta);
+        color: var(--color-cta-text);
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+
+      @media (min-width: 360px) {
+        .header-cta {
+          padding-inline: 12px;
+        }
+      }
+
+      .header-cta:hover {
+        background-color: #e56a14;
+      }
+
+      .skip-link {
+        position: fixed;
+        top: 8px;
+        left: 16px;
+        z-index: 100;
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 12px 16px;
+        border-radius: 8px;
+        background-color: var(--color-navy);
+        color: #ffffff;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-decoration: none;
+        transform: translateY(-200%);
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      @media (min-width: 768px) {
+        :root {
+          --header-top: 12px;
+          --header-height: 68px;
+          --header-side-gap: 24px;
+          --header-pad-x: 24px;
+          --header-clearance: 32px;
+        }
+
+        .site-brand {
+          font-size: 1.25rem;
+        }
+
+        .header-cta {
+          padding-inline: 22px;
+          font-size: 0.9375rem;
+        }
       }
 
       main {
@@ -72,7 +191,7 @@
         color: var(--color-gray);
       }
 
-      a {
+      .back {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -86,7 +205,7 @@
         text-decoration: none;
       }
 
-      a:hover {
+      .back:hover {
         background-color: #0a5bbe;
       }
 
@@ -97,14 +216,21 @@
     </style>
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+    <header class="site-header">
+      <div class="capsule">
+        <a class="site-brand" href="/">HandyMany</a>
+        <a class="header-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSf2VKQBnXsM-mWEwgbQX79T1T_BN2M1I5Fa7ZP8dz-UsNHelg/viewform">Daftar Sekarang</a>
+      </div>
+    </header>
+    <main id="konten">
       <p class="brand">HandyMany</p>
       <p class="code" aria-hidden="true">404</p>
       <h1>Halaman tidak ditemukan</h1>
       <p>
         Alamat yang kamu buka tidak tersedia atau sudah dipindahkan.
       </p>
-      <a href="/">Kembali ke beranda</a>
+      <a class="back" href="/">Kembali ke beranda</a>
     </main>
   </body>
 </html>

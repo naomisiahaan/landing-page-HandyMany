@@ -1,5 +1,5 @@
 .main {
-  padding-block: 32px 64px;
+  padding-block: calc(var(--header-h) + var(--header-clearance)) 64px;
   background-color: var(--color-bg);
 }
 
@@ -88,7 +88,7 @@
 
 @media (min-width: 768px) {
   .main {
-    padding-block: 48px 88px;
+    padding-block: calc(var(--header-h) + var(--header-clearance)) 88px;
   }
 
   .article {

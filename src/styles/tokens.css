@@ -48,13 +48,17 @@
 
   /* Shadows */
   --shadow-card: 0 1px 2px rgba(21, 43, 67, 0.04), 0 4px 16px rgba(21, 43, 67, 0.04);
-  --shadow-header: 0 2px 12px rgba(21, 43, 67, 0.06);
+  --shadow-header: 0 1px 2px rgba(21, 43, 67, 0.05), 0 6px 20px rgba(21, 43, 67, 0.08);
+  --shadow-header-scrolled: 0 2px 4px rgba(21, 43, 67, 0.07), 0 12px 30px rgba(21, 43, 67, 0.14);
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 200ms;
-  --dur-base: 480ms;
-  --dur-accordion: 300ms;
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --dur-press: 120ms;
+  --dur-fast: 180ms;
+  --dur-base: 260ms;
+  --dur-slow: 340ms;
 
   /* Spacing scale (4px) */
   --space-1: 4px;
@@ -72,18 +76,52 @@
   --container-pad: 16px;
   --nav-height: 72px;
   --section-pad: 56px;
+
+  /* Header kapsul melayang */
+  --header-top: 10px;
+  --header-top-scrolled: 8px;
+  --header-height: 58px;
+  --header-height-scrolled: 54px;
+  --header-h: calc(var(--header-top) + var(--header-height));
+  --header-clearance: var(--space-6);
+  --scroll-offset: var(--header-h);
+  --header-side-gap: 12px;
+  --header-pad-x: 12px;
+  --header-gap: 8px;
+  --header-logo-size: 28px;
+  --header-font-size: clamp(1rem, 5.2vw, 1.125rem);
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --header-bg-scrolled: rgba(255, 255, 255, 0.96);
+  --header-link-color: rgba(21, 43, 67, 0.8);
+}
+
+@media (min-width: 480px) {
+  :root {
+    --header-gap: 12px;
+  }
 }
 
 @media (min-width: 768px) {
   :root {
     --container-pad: 24px;
     --section-pad: 80px;
+
+    --header-top: 12px;
+    --header-height: 68px;
+    --header-height-scrolled: 60px;
+    --header-clearance: var(--space-8);
+    --header-side-gap: 24px;
+    --header-pad-x: 24px;
+    --header-gap: 16px;
+    --header-logo-size: 32px;
+    --header-font-size: 1.25rem;
   }
 }
 
 @media (min-width: 1100px) {
   :root {
     --section-pad: 96px;
+    --header-pad-x: 32px;
   }
 }
 

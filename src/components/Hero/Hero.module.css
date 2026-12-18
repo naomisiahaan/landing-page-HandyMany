@@ -1,9 +1,9 @@
 ﻿
 .hero {
-  padding-block: 40px 56px;
+  padding-block: calc(var(--header-h) + var(--header-clearance)) 56px;
   background: linear-gradient(
     180deg,
-    var(--color-surface) 0%,
+    var(--color-surface) 25%,
     var(--color-bg) 100%
   );
 }
@@ -117,7 +117,7 @@
 
 @media (min-width: 768px) {
   .hero {
-    padding-block: 64px 80px;
+    padding-block: calc(var(--header-h) + var(--header-clearance)) 80px;
   }
 
   .primaryCta {
@@ -147,7 +147,7 @@
 
 @media (min-width: 1100px) {
   .hero {
-    padding-block: 88px 96px;
+    padding-bottom: 96px;
   }
 
   .phone {

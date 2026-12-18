@@ -104,9 +104,13 @@ export default function ScreenshotsSection() {
       currentItem.offsetLeft - track.offsetLeft;
 
     if (typeof track.scrollTo === "function") {
+      const reduce =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
       track.scrollTo({
         left: targetPosition,
-        behavior: "smooth",
+        behavior: reduce ? "auto" : "smooth",
       });
     } else {
       track.scrollLeft = targetPosition;

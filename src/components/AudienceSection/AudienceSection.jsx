@@ -2,19 +2,17 @@ import Container from "../Container/Container.jsx";
 import Section from "../Section/Section.jsx";
 import Reveal from "../Reveal/Reveal.jsx";
 import CtaLink from "../Button/CtaLink.jsx";
-import { CheckIcon } from "../Icons.jsx";
+import { CheckCircleIcon } from "../Icons.jsx";
 import { CONTENT } from "../../content.js";
 import { CONFIG } from "../../config.js";
 import styles from "./AudienceSection.module.css";
 
-function Benefits({ items }) {
+function Benefits({ items, light = false }) {
   return (
-    <ul className={styles.benefits}>
+    <ul className={light ? styles.roleListLight : styles.roleList}>
       {items.map((item) => (
-        <li key={item} className={styles.benefit}>
-          <span className={styles.benefitIcon} aria-hidden="true">
-            <CheckIcon />
-          </span>
+        <li key={item}>
+          <CheckCircleIcon />
           <span>{item}</span>
         </li>
       ))}
@@ -38,32 +36,41 @@ export default function AudienceSection() {
           </h2>
         </Reveal>
 
-        <Reveal className={styles.grid} stagger>
-          <article className={styles.card} data-reveal-item>
-            <h3 className={styles.title}>{audience.customers.title}</h3>
-            <p className={styles.text}>{audience.customers.text}</p>
+        <Reveal className={styles.roleGrid} stagger>
+          <article className={styles.roleCard} data-reveal-item>
+            <span className={styles.roleTag}>{audience.customers.tag}</span>
+
+            <h3 className={styles.roleTitle}>{audience.customers.title}</h3>
+
             <Benefits items={audience.customers.benefits} />
+
             <CtaLink
               base={CONFIG.CTA_URL}
               eventName="klik_daftar"
               lokasi="kartu_pelanggan"
-              className={styles.cardCta}
+              fullWidth
             >
               {audience.customers.cta}
             </CtaLink>
           </article>
 
-          <article className={styles.card} data-reveal-item>
-            <h3 className={styles.title}>{audience.technicians.title}</h3>
-            <p className={styles.text}>{audience.technicians.text}</p>
-            <Benefits items={audience.technicians.benefits} />
+          <article className={styles.roleCardNavy} data-reveal-item>
+            <span className={styles.roleTagLight}>
+              {audience.technicians.tag}
+            </span>
+
+            <h3 className={styles.roleTitleLight}>
+              {audience.technicians.title}
+            </h3>
+
+            <Benefits items={audience.technicians.benefits} light />
+
             <CtaLink
               base={CONFIG.CTA_TEKNISI_URL}
               peran={CONFIG.PERAN_TEKNISI}
               eventName="klik_teknisi"
               lokasi="kartu_teknisi"
-              variant="secondary"
-              className={styles.cardCta}
+              fullWidth
             >
               {audience.technicians.cta}
             </CtaLink>

@@ -122,13 +122,13 @@ describe("buildCtaUrl", () => {
 
   it("mendukung URL relatif root dan mempertahankan path serta parameter", () => {
     expect(
-      buildCtaUrl("/pre-register.html?peran=Mitra", {
+      buildCtaUrl("/daftar.html?peran=Mitra", {
         search: "?utm_source=ig",
       }),
-    ).toBe("/pre-register.html?peran=Mitra&utm_source=ig");
+    ).toBe("/daftar.html?peran=Mitra&utm_source=ig");
     expect(
-      buildCtaUrl("pre-register.html", { search: "?utm_source=ig" }),
-    ).toBe("pre-register.html?utm_source=ig");
+      buildCtaUrl("daftar.html", { search: "?utm_source=ig" }),
+    ).toBe("daftar.html?utm_source=ig");
   });
 
   it("menghitung UTM dari window.location.search bila search tidak diberikan", () => {

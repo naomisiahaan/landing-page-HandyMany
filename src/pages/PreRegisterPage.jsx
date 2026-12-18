@@ -12,7 +12,7 @@ import {
   ChevronDownIcon,
 } from "../components/Icons.jsx";
 
-import logoUrl from "../assets/logo fix svg.png";
+import logoUrl from "../assets/logo fix.svg";
 import penggunaImage from "../assets/15 – Beranda Pengguna.png";
 import teknisiImage from "../assets/61 · Dashboard Penyedia — Gratis.png";
 import styles from "./PreRegisterPage.module.css";

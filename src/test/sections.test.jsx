@@ -8,13 +8,28 @@ import SiteFooter from "../components/SiteFooter/SiteFooter.jsx";
 
 import { CONTENT, SCREENSHOTS } from "../content.js";
 import { CONFIG } from "../config.js";
+import { FAQ_ICONS } from "../components/Icons.jsx";
 
 const originalWhatsapp = CONFIG.KONTAK_WHATSAPP;
 const originalEmail = CONFIG.KONTAK_EMAIL;
 
+function clickWithoutNavigation(element) {
+  const prevent = (event) => event.preventDefault();
+  document.addEventListener("click", prevent);
+  try {
+    fireEvent.click(element);
+  } finally {
+    document.removeEventListener("click", prevent);
+  }
+}
+
 afterEach(() => {
   CONFIG.KONTAK_WHATSAPP = originalWhatsapp;
   CONFIG.KONTAK_EMAIL = originalEmail;
+  CONFIG.ANALYTICS = "none";
+  delete window.plausible;
+  window.history.replaceState({}, "", "/");
+  vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
 
@@ -195,161 +210,364 @@ describe("ScreenshotsSection", () => {
 describe("FaqSection", () => {
   const faqItems = () => [
     ...CONTENT.faq.items,
-    CONTENT.faq.data,
-    ...CONTENT.faq.afterData,
+    ...(CONTENT.faq.data ? [CONTENT.faq.data] : []),
+    ...(CONTENT.faq.afterData ?? []),
   ];
 
-  it("merender tujuh pertanyaan tertutup sebagai tombol ber-aria", () => {
+  it("menjaga urutan DOM pengantar, akordeon, lalu kartu bantuan", () => {
+    CONFIG.KONTAK_WHATSAPP = null;
+    CONFIG.KONTAK_EMAIL = null;
     render(<LandingPage />);
 
     const section = document.getElementById("faq");
+    const subtitle = within(section).getByText(CONTENT.faq.subtitle);
+    const firstButton = within(section).getAllByRole("button")[0];
+    within(section).getByRole("heading", {
+      level: 3,
+      name: CONTENT.faq.help.title,
+    });
+
+    expect(section).toHaveAttribute("aria-labelledby", "faq-title");
+    expect(
+      subtitle.compareDocumentPosition(firstButton) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
+  it("membuka pertanyaan pertama dan menutup sisanya dengan tombol ber-aria", () => {
+    render(<LandingPage />);
+
+    const section = document.getElementById("faq");
+    const items = faqItems();
 
     expect(
       within(section).getByRole("heading", {
         level: 2,
-        name: "Pertanyaan umum",
+        name: CONTENT.faq.title,
       }),
+    ).toHaveAttribute("id", "faq-title");
+    expect(within(section).getByText(CONTENT.faq.badge)).toBeInTheDocument();
+    expect(
+      within(section).getByText(CONTENT.faq.help.title),
     ).toBeInTheDocument();
 
-    const details = Array.from(section.querySelectorAll("details"));
-    expect(details).toHaveLength(6);
-    expect(details.map((item) => item.open)).toEqual([
-      false,
-      false,
-      false,
-      false,
-      false,
-      false,
-    ]);
+    const buttons = within(section).getAllByRole("button");
+    expect(buttons).toHaveLength(7);
 
-    const expectedQuestions = [
-      ...CONTENT.faq.items.map((item) => item.question),
-      CONTENT.faq.data.question,
-    ];
-    details.forEach((detail, index) => {
-      expect(detail.querySelector("summary")).toHaveTextContent(
-        expectedQuestions[index],
+    buttons.forEach((button, index) => {
+      expect(button.closest("h3")).toBeInTheDocument();
+      expect(button).toHaveAttribute("id", `faq-${index}-btn`);
+      expect(button).toHaveAttribute("aria-controls", `faq-${index}-panel`);
+      expect(button).toHaveTextContent(items[index].question);
+
+      const open = index === 0;
+      const panel = document.getElementById(
+        button.getAttribute("aria-controls"),
       );
+
+      expect(button).toHaveAttribute(
+        "aria-expanded",
+        open ? "true" : "false",
+      );
+      expect(panel).toBeInTheDocument();
+      expect(panel).toHaveAttribute("role", "region");
+      expect(panel).toHaveAttribute("aria-labelledby", `faq-${index}-btn`);
+
+      if (open) {
+        expect(panel).not.toHaveAttribute("inert");
+        expect(panel).not.toHaveAttribute("aria-hidden");
+      } else {
+        expect(panel).toHaveAttribute("inert");
+        expect(panel).toHaveAttribute("aria-hidden", "true");
+      }
     });
+
+    expect(within(section).getByText(items[0].answer)).toBeInTheDocument();
+
+    expect(FAQ_ICONS).toHaveLength(7);
+    const svgs = Array.from(section.querySelectorAll("svg"));
+    expect(svgs).toHaveLength(8);
+    for (const svg of svgs) {
+      expect(svg).toHaveAttribute("aria-hidden", "true");
+      expect(svg).toHaveAttribute("focusable", "false");
+    }
   });
 
   it("membuka dan menutup dengan klik serta keyboard Enter dan Spasi", async () => {
     const user = userEvent.setup();
-
     render(<LandingPage />);
-    const details = document.querySelector("#faq details");
-    const summary = details.querySelector("summary");
 
-    fireEvent.click(summary);
-    expect(details.open).toBe(true);
-    expect(within(details).getByText(CONTENT.faq.items[0].answer)).toBeInTheDocument();
-    fireEvent.click(summary);
-    expect(details.open).toBe(false);
+    const section = document.getElementById("faq");
+    const buttons = within(section).getAllByRole("button");
+    const first = buttons[0];
+    const second = buttons[1];
+    const firstPanel = document.getElementById("faq-0-panel");
+    const secondPanel = document.getElementById("faq-1-panel");
 
-    summary.focus();
+    expect(first).toHaveAttribute("aria-expanded", "true");
+
+    fireEvent.click(first);
+    expect(first).toHaveAttribute("aria-expanded", "false");
+    expect(first.closest("[data-open]")).toHaveAttribute("data-open", "false");
+    expect(firstPanel).toHaveAttribute("inert");
+    expect(firstPanel).toHaveAttribute("aria-hidden", "true");
+
+    fireEvent.click(first);
+    expect(first).toHaveAttribute("aria-expanded", "true");
+    expect(first.closest("[data-open]")).toHaveAttribute("data-open", "true");
+    expect(firstPanel).not.toHaveAttribute("inert");
+
+    second.focus();
     await user.keyboard("{Enter}");
-    expect(details.open).toBe(true);
-    await user.keyboard("{Enter}");
-    expect(details.open).toBe(false);
+    expect(second).toHaveAttribute("aria-expanded", "true");
+    expect(secondPanel).not.toHaveAttribute("inert");
 
     await user.keyboard(" ");
-    expect(details.open).toBe(true);
-    await user.keyboard(" ");
-    expect(details.open).toBe(false);
+    expect(second).toHaveAttribute("aria-expanded", "false");
+    expect(secondPanel).toHaveAttribute("inert");
   });
 
-  it("mengizinkan beberapa panel terbuka sekaligus", () => {
+  it("hanya membuka satu panel dan menutup panel sebelumnya", () => {
     render(<LandingPage />);
-    const details = document.querySelectorAll("#faq details")[5];
-    const summary = details.querySelector("summary");
-    fireEvent.click(summary);
-    expect(details.open).toBe(true);
 
-    const { data } = CONTENT.faq;
-    expect(details).toHaveTextContent(data.answerBefore);
-    expect(details).toHaveTextContent(data.answerAfter);
-    const link = within(details).getByRole("link", {
-      name: data.linkLabel,
+    const section = document.getElementById("faq");
+    const buttons = within(section).getAllByRole("button");
+
+    expect(buttons[0]).toHaveAttribute("aria-expanded", "true");
+
+    fireEvent.click(buttons[2]);
+
+    expect(buttons[0]).toHaveAttribute("aria-expanded", "false");
+    expect(buttons[1]).toHaveAttribute("aria-expanded", "false");
+    expect(buttons[2]).toHaveAttribute("aria-expanded", "true");
+    expect(buttons[0].closest("[data-open]")).toHaveAttribute(
+      "data-open",
+      "false",
+    );
+    expect(buttons[2].closest("[data-open]")).toHaveAttribute(
+      "data-open",
+      "true",
+    );
+    expect(document.getElementById("faq-0-panel")).toHaveAttribute("inert");
+    expect(document.getElementById("faq-2-panel")).not.toHaveAttribute("inert");
+
+    fireEvent.click(buttons[0]);
+
+    expect(buttons[0]).toHaveAttribute("aria-expanded", "true");
+    expect(buttons[2]).toHaveAttribute("aria-expanded", "false");
+    expect(document.getElementById("faq-0-panel")).not.toHaveAttribute("inert");
+    expect(document.getElementById("faq-2-panel")).toHaveAttribute("inert");
+  });
+
+  it("aman untuk klik ganda cepat pada panel yang sama", () => {
+    render(<LandingPage />);
+
+    const section = document.getElementById("faq");
+    const buttons = within(section).getAllByRole("button");
+    const firstPanel = document.getElementById("faq-0-panel");
+
+    expect(buttons[0]).toHaveAttribute("aria-expanded", "true");
+    expect(firstPanel).not.toHaveAttribute("inert");
+
+    fireEvent.click(buttons[0]);
+    fireEvent.click(buttons[0]);
+
+    expect(buttons[0]).toHaveAttribute("aria-expanded", "true");
+    expect(firstPanel).not.toHaveAttribute("inert");
+    expect(buttons[0].closest("[data-open]")).toHaveAttribute(
+      "data-open",
+      "true",
+    );
+  });
+
+  it("tetap bisa dibuka saat pengguna memilih reduced motion", () => {
+    const originalMatchMedia = window.matchMedia;
+
+    window.matchMedia = (query) => ({
+      matches: query.includes("prefers-reduced-motion: reduce"),
+      media: query,
+      onchange: null,
+      addEventListener() {},
+      removeEventListener() {},
+      addListener() {},
+      removeListener() {},
+      dispatchEvent() {
+        return false;
+      },
     });
+
+    try {
+      render(<LandingPage />);
+
+      const section = document.getElementById("faq");
+      const buttons = within(section).getAllByRole("button");
+
+      fireEvent.click(buttons[1]);
+
+      expect(buttons[0]).toHaveAttribute("aria-expanded", "false");
+      expect(buttons[1]).toHaveAttribute("aria-expanded", "true");
+      expect(document.getElementById("faq-1-panel")).not.toHaveAttribute(
+        "inert",
+      );
+    } finally {
+      window.matchMedia = originalMatchMedia;
+    }
+  });
+
+  it("menampilkan jawaban data persis dan mengatur fokus tautan", () => {
+    render(<LandingPage />);
+
+    const section = document.getElementById("faq");
+    const data = CONTENT.faq.data;
+    const button = within(section).getAllByRole("button")[5];
+    const panel = document.getElementById(button.getAttribute("aria-controls"));
+    const link = panel.querySelector("a");
+
+    expect(button).toHaveTextContent(data.question);
+    expect(link).toHaveTextContent(data.linkLabel);
+    expect(link).toHaveAttribute("tabindex", "-1");
+    expect(panel).toHaveAttribute("inert");
+
+    fireEvent.click(button);
+
+    expect(panel).not.toHaveAttribute("inert");
+    expect(panel).toHaveTextContent(data.answerBefore);
+    expect(panel).toHaveTextContent(data.answerAfter);
+    expect(link).not.toHaveAttribute("tabindex");
     expect(link).toHaveAttribute("href", data.linkHref);
+  });
+
+  it("menampilkan CTA daftar cadangan saat kontak kosong", () => {
+    CONFIG.KONTAK_WHATSAPP = null;
+    CONFIG.KONTAK_EMAIL = "   ";
+    window.history.replaceState({}, "", "/?utm_source=ig&email=rahasia");
+
+    try {
+      render(<LandingPage />);
+      const section = document.getElementById("faq");
+
+      expect(
+        within(section).getByText(CONTENT.faq.help.fallbackText),
+      ).toBeInTheDocument();
+      expect(
+        within(section).queryByText(CONTENT.faq.help.contactText),
+      ).not.toBeInTheDocument();
+
+      const link = within(section).getByRole("link", {
+        name: CONTENT.faq.help.fallbackCta,
+      });
+      const url = new URL(link.href);
+
+      expect(link.getAttribute("href")).toContain("docs.google.com/forms/");
+      expect(url.searchParams.get("utm_source")).toBe("ig");
+      expect(link.href).not.toContain("rahasia");
+    } finally {
+      window.history.replaceState({}, "", "/");
+    }
+  });
+
+  it("mengutamakan WhatsApp lalu jatuh ke email bila tersedia", () => {
+    CONFIG.KONTAK_WHATSAPP = "+62 812-3456-7890";
+    CONFIG.KONTAK_EMAIL = "halo@handymany.id";
+
+    const { unmount } = render(<LandingPage />);
+    let section = document.getElementById("faq");
+
+    expect(
+      within(section).getByText(CONTENT.faq.help.contactText),
+    ).toBeInTheDocument();
+    expect(
+      within(section).queryByText(CONTENT.faq.help.fallbackText),
+    ).not.toBeInTheDocument();
+
+    const wa = within(section).getByRole("link", {
+      name: CONTENT.faq.help.whatsappCta,
+    });
+    expect(wa).toHaveAttribute("href", "https://wa.me/6281234567890");
+    expect(
+      within(section).queryByRole("link", {
+        name: CONTENT.faq.help.emailCta,
+      }),
+    ).not.toBeInTheDocument();
+    expect(
+      within(section).queryByRole("link", {
+        name: CONTENT.faq.help.fallbackCta,
+      }),
+    ).not.toBeInTheDocument();
+
+    unmount();
+    CONFIG.KONTAK_WHATSAPP = null;
+
+    render(<LandingPage />);
+    section = document.getElementById("faq");
+    const email = within(section).getByRole("link", {
+      name: CONTENT.faq.help.emailCta,
+    });
+    expect(email).toHaveAttribute("href", "mailto:halo@handymany.id");
+  });
+
+  it("mengirim event klik_kontak dan klik_daftar dengan lokasi faq", () => {
+    CONFIG.ANALYTICS = "plausible";
+    window.plausible = vi.fn();
+    CONFIG.KONTAK_WHATSAPP = "+62 812-3456-7890";
+
+    const { unmount } = render(<LandingPage />);
+    const section = document.getElementById("faq");
+    const wa = within(section).getByRole("link", {
+      name: CONTENT.faq.help.whatsappCta,
+    });
+
+    clickWithoutNavigation(wa);
+    expect(window.plausible).toHaveBeenLastCalledWith("klik_kontak", {
+      props: { lokasi: "faq" },
+    });
+
+    unmount();
+    CONFIG.KONTAK_WHATSAPP = null;
+
+    render(<LandingPage />);
+    const fallback = within(document.getElementById("faq")).getByRole("link", {
+      name: CONTENT.faq.help.fallbackCta,
+    });
+
+    clickWithoutNavigation(fallback);
+    expect(window.plausible).toHaveBeenLastCalledWith("klik_daftar", {
+      props: { lokasi: "faq" },
+    });
+  });
+
+  it("menampilkan seluruh FAQ saat IntersectionObserver tidak tersedia", () => {
+    vi.stubGlobal("IntersectionObserver", undefined);
+    render(<LandingPage />);
+
+    const section = document.getElementById("faq");
+    const wrappers = section.querySelectorAll("[data-motion]");
+    const list = section.querySelector("[data-stagger]");
+
+    expect(wrappers.length).toBeGreaterThan(0);
+    for (const wrapper of wrappers) {
+      expect(wrapper).toHaveAttribute("data-motion", "off");
+      expect(wrapper).toHaveAttribute("data-visible", "true");
+    }
+
+    expect(list).toBeInTheDocument();
+    for (const item of section.querySelectorAll("[data-reveal-item]")) {
+      expect(item).toBeInTheDocument();
+    }
+    expect(within(section).getAllByRole("button")).toHaveLength(7);
   });
 });
 
 describe("SiteFooter", () => {
-  it("menyembunyikan blok kontak saat konfigurasi kosong atau hanya spasi", () => {
-    CONFIG.KONTAK_WHATSAPP = null;
-    CONFIG.KONTAK_EMAIL = null;
-
-    const { rerender } = render(<SiteFooter />);
-
-    expect(
-      screen.queryByText(CONTENT.footer.contactLabel),
-    ).not.toBeInTheDocument();
-
-    CONFIG.KONTAK_WHATSAPP = "   ";
-    CONFIG.KONTAK_EMAIL = "";
-
-    rerender(<SiteFooter />);
-
-    expect(
-      screen.queryByText(CONTENT.footer.contactLabel),
-    ).not.toBeInTheDocument();
-  });
-
-  it("menampilkan tautan WhatsApp dan email hanya bila diisi", () => {
+  it("menampilkan footer sederhana tanpa blok kontak atau nav footer", () => {
     CONFIG.KONTAK_WHATSAPP = "+62 812-3456-7890";
     CONFIG.KONTAK_EMAIL = "halo@handymany.id";
-
     render(<SiteFooter />);
 
-    expect(
-      screen.getByText(CONTENT.footer.contactLabel),
-    ).toBeInTheDocument();
-
-    const wa = screen.getByRole("link", {
-      name: "WhatsApp: +62 812-3456-7890",
-    });
-
-    expect(wa).toHaveAttribute(
-      "href",
-      "https://wa.me/6281234567890",
-    );
-
-    const email = screen.getByRole("link", {
-      name: "halo@handymany.id",
-    });
-
-    expect(email).toHaveAttribute(
-      "href",
-      "mailto:halo@handymany.id",
-    );
-  });
-
-  it("tidak menampilkan baris hak cipta dan tautan privasi di footer", () => {
-    render(<SiteFooter />);
-
-    expect(
-      screen.getByText(`© ${new Date().getFullYear()} HandyMany`),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: CONTENT.footer.privacyLinkLabel }),
-    ).toHaveAttribute("href", CONTENT.footer.privacyLinkHref);
-  });
-
-  it("mengarahkan tautan anchor footer ke index.html pada halaman lain", () => {
-    render(<SiteFooter crossPage />);
-
-    const nav = screen.getByRole("navigation", {
-      name: "Tautan kaki",
-    });
-
-    for (const link of within(nav).getAllByRole("link")) {
-      expect(link.getAttribute("href")).toMatch(
-        /^index\.html#/,
-      );
-    }
-    expect(
-      screen.getByRole("link", { name: CONTENT.footer.privacyLinkLabel }),
-    ).toHaveAttribute("href", CONTENT.footer.privacyLinkHref);
+    expect(screen.getByText("HandyMany", { selector: "p" })).toBeInTheDocument();
+    expect(screen.getByText(CONTENT.footer.tagline)).toBeInTheDocument();
+    expect(screen.getByText(CONTENT.footer.copyright)).toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: "Tautan kaki" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Kebijakan Privasi" })).not.toBeInTheDocument();
   });
 });

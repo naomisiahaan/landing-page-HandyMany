@@ -41,7 +41,7 @@ describe("ThankYouPage", () => {
   it("memakai header ringkas: tanpa tautan bagian, wordmark ke index.html", () => {
     render(<ThankYouPage />);
     expect(
-      screen.queryByRole("navigation", { name: "Navigasi utama" }),
+      screen.queryByRole("navigation", { name: "Menu utama" }),
     ).not.toBeInTheDocument();
     const wordmark = screen.getByRole("link", { name: "HandyMany" });
     expect(wordmark).toHaveAttribute("href", "index.html");

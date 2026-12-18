@@ -27,7 +27,7 @@ describe("PreRegisterPage", () => {
     expect(brand.textContent).toBe("HandyMany");
 
     expect(brand.querySelector("img").getAttribute("src")).toMatch(
-      /logo.*fix.*svg\.png/i,
+      /logo.*fix.*svg/i,
     );
 
     expect(screen.queryByText("H", { exact: true })).toBeNull();

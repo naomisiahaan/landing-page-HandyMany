@@ -24,7 +24,7 @@ describe("Reveal", () => {
       expect(wrapper).toHaveAttribute("data-visible", "true");
     }
     const items = document.querySelectorAll("[data-reveal-item]");
-    expect(items).toHaveLength(8);
+    expect(items).toHaveLength(5);
   });
 
   it("menampilkan konten langsung saat prefers-reduced-motion", () => {

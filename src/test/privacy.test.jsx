@@ -2,7 +2,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import PrivacyPage from "../pages/PrivacyPage.jsx";
 import { CONTENT } from "../content.js";
-import { CONFIG } from "../config.js";
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -14,7 +13,7 @@ function pageText() {
 
 function headerAndFooterChecks() {
   const header = screen.getByRole("banner");
-  const nav = within(header).getByRole("navigation", { name: "Navigasi utama" });
+  const nav = within(header).getByRole("navigation", { name: "Menu utama" });
   expect(
     within(nav)
       .getAllByRole("link")
@@ -23,6 +22,7 @@ function headerAndFooterChecks() {
     "index.html#layanan",
     "index.html#cara-kerja",
     "index.html#untuk-teknisi",
+    "index.html#faq",
   ]);
   expect(within(header).getByRole("link", { name: "HandyMany" })).toHaveAttribute(
     "href",
@@ -30,20 +30,15 @@ function headerAndFooterChecks() {
   );
   expect(
     within(header).getByRole("link", { name: "Daftar Sekarang" }),
-  ).toHaveAttribute("href", CONFIG.CTA_URL);
+  ).toHaveAttribute("href", "index.html#untuk-teknisi");
   expect(
     within(header).getByRole("link", { name: "Lewati ke konten utama" }),
   ).toHaveAttribute("href", "#konten");
   expect(screen.getByRole("main")).toHaveAttribute("id", "konten");
 
   const footer = screen.getByRole("contentinfo");
-  const footerNav = within(footer).getByRole("navigation", { name: "Tautan kaki" });
-  for (const link of within(footerNav).getAllByRole("link")) {
-    expect(link.getAttribute("href")).toMatch(/^index\.html#/);
-  }
-  expect(
-    within(footer).queryByRole("link", { name: CONTENT.footer.privacyLinkLabel }),
-  ).not.toBeInTheDocument();
+  expect(within(footer).queryByRole("navigation")).not.toBeInTheDocument();
+  expect(within(footer).getByText(CONTENT.footer.tagline)).toBeInTheDocument();
 }
 
 describe("PrivacyPage", () => {

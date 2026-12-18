@@ -4,63 +4,52 @@
 export const CONTENT = {
   brand: "HandyMany",
   skipLink: "Lewati ke konten utama",
-  navLabel: "Navigasi utama",
+  navLabel: "Menu utama",
   navLinks: [
     { label: "Layanan", href: "#layanan" },
     { label: "Cara Kerja", href: "#cara-kerja" },
-    { label: "Untuk Teknisi", href: "#untuk-teknisi" },
+    { label: "Pilih Peran", href: "#untuk-teknisi" },
+    { label: "FAQ", href: "#faq" },
   ],
   ctaDaftar: "Daftar Sekarang",
   hero: {
-    badge: "Versi uji coba · Android",
-    title: "Perbaikan rumah di Batam, lebih mudah.",
+    badge: "Early Access",
+    title: "Jadilah Bagian dari Perjalanan HandyMany!.",
     lead: "Pilih teknisi, atur jadwal kunjungan, dan bayar langsung ke teknisi setelah pekerjaan selesai.",
     techLink: "Saya teknisi, ingin bergabung",
     imageAlt: "Tampilan aplikasi HandyMany",
     imageFallback: "Tangkapan layar aplikasi",
   },
   services: {
-    title: "Layanan yang tersedia",
+    eyebrow: "Kenapa HandyMany",
+    title: "Mengapa Bergabung dengan HandyMany?",
+    description:
+      "Kami membangun ekosistem layanan rumah tangga yang memudahkan pengguna dan memberi ruang tumbuh bagi penyedia jasa di Batam.",
     items: [
       {
-        id: "ac",
-        label: "Cuci AC",
-        description: "Pembersihan unit AC di rumahmu.",
+        title: "Platform layanan rumah tangga lokal",
+        description:
+          "Dibangun untuk kebutuhan warga Batam dengan layanan yang relevan dan dekat.",
       },
       {
-        id: "listrik",
-        label: "Perbaikan Listrik",
-        description: "Perbaikan instalasi dan titik listrik.",
+        title: "Profil penyedia jasa",
+        description:
+          "Tampilkan keahlian dan informasi layanan agar mudah ditemukan pelanggan.",
       },
       {
-        id: "ledeng",
-        label: "Perbaikan Ledeng",
-        description: "Perbaikan pipa, keran, dan saluran air.",
+        title: "Portofolio pekerjaan",
+        description:
+          "Bantu calon pelanggan melihat kualitas kerja sebelum memilih.",
       },
       {
-        id: "kebersihan",
-        label: "Jasa Kebersihan",
-        description: "Pembersihan rumah per ruangan.",
+        title: "Rating dan ulasan",
+        description:
+          "Bangun kepercayaan lewat pengalaman nyata dari pengguna.",
       },
       {
-        id: "pengecatan",
-        label: "Pengecatan",
-        description: "Pengecatan interior atau eksterior.",
-      },
-      {
-        id: "elektronik",
-        label: "Servis Elektronik",
-        description: "Servis perangkat elektronik rumah.",
-      },
-      {
-        id: "atap",
-        label: "Perbaikan Atap",
-        description: "Perbaikan atap per blok 10 m².",
-      },
-      {
-        id: "serbaguna",
-        label: "Jasa Serbaguna",
-        description: "Pekerjaan rumah lain di luar kategori.",
+        title: "Pemesanan praktis",
+        description:
+          "Alur yang sederhana dari mencari layanan sampai menghubungi penyedia jasa.",
       },
     ],
   },
@@ -89,8 +78,8 @@ export const CONTENT = {
   audience: {
     hiddenTitle: "Untuk siapa HandyMany",
     customers: {
-      title: "Untuk Pelanggan",
-      text: "Temukan teknisi di Batam tanpa ribet.",
+      tag: "Pengguna",
+      title: "Temukan layanan rumah tangga dengan lebih mudah.",
       benefits: [
         "Lihat profil teknisi sebelum memesan",
         "Pilih tanggal, jam kedatangan, dan alamat",
@@ -99,8 +88,8 @@ export const CONTENT = {
       cta: "Daftar Sekarang",
     },
     technicians: {
-      title: "Untuk Teknisi",
-      text: "Dapatkan pekerjaan dari warga sekitar.",
+      tag: "Teknisi/Penyedia Jasa",
+      title: "Kembangkan peluang usahamu bersama HandyMany.",
       benefits: [
         "Daftar dan pilih keahlianmu",
         "Akunmu diverifikasi sebelum aktif",
@@ -223,18 +212,8 @@ export const CONTENT = {
     cta: "Daftar Sekarang",
   },
   footer: {
-    slogan: "Dari Batam, untuk rumah Anda.",
-    navLabel: "Tautan kaki",
-    extraLinks: [
-      { label: "Tampilan", href: "#tampilan" },
-      { label: "Pertanyaan Umum", href: "#faq" },
-      { label: "Alur Teknisi", href: "#alur-teknisi" },
-    ],
-    privacy:
-      "Data yang kamu isi hanya dipakai untuk menghubungi kamu terkait uji coba aplikasi.",
-    privacyLinkLabel: "Kebijakan Privasi",
-    privacyLinkHref: "kebijakan-privasi.html",
-    contactLabel: "Kontak",
+    tagline: "Home Service Marketplace · Batam",
+    copyright: "© 2026 HandyMany. Semua hak dilindungi.",
   },
   privacy: {
     title: "Kebijakan Privasi",

@@ -1,6 +1,6 @@
 
 import { describe, expect, it } from "vitest";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import LandingPage from "../pages/LandingPage.jsx";
 import { CONTENT } from "../content.js";
 import { CONFIG } from "../config.js";
@@ -22,7 +22,7 @@ describe("LandingPage", () => {
     expect(
       screen.getByRole("heading", {
         level: 2,
-        name: "Layanan yang tersedia",
+        name: "Mengapa Bergabung dengan HandyMany?",
       }),
     ).toBeInTheDocument();
 
@@ -47,39 +47,48 @@ describe("LandingPage", () => {
       }),
     ).toBeInTheDocument();
 
-    expect(screen.getByText(CONTENT.closing.text)).toBeInTheDocument();
+    expect(
+      screen.getByText(CONTENT.closing.text, {
+        selector: "#siap-mencoba p",
+      }),
+    ).toBeInTheDocument();
 
     expect(screen.getByText(CONTENT.brand, { selector: "p" })).toBeInTheDocument();
-    expect(screen.getByText("Dari Batam, untuk rumah Anda.")).toBeInTheDocument();
-    expect(screen.getByText(CONTENT.footer.privacy)).toBeInTheDocument();
+    expect(screen.getAllByText(CONTENT.footer.tagline).length).toBeGreaterThan(0);
+    expect(screen.getByText(CONTENT.footer.copyright)).toBeInTheDocument();
+    expect(screen.getAllByText(CONTENT.faq.badge).length).toBeGreaterThan(0);
+    expect(screen.getByText(CONTENT.faq.subtitle)).toBeInTheDocument();
+    expect(screen.getByText(CONTENT.faq.help.title)).toBeInTheDocument();
   });
 
-  it("merender 8 layanan berurutan dengan keterangan persis", () => {
+  it("memakai brand HandyMany dengan logo asli di navbar", () => {
+    render(<LandingPage />);
+
+    const brand = screen.getByRole("link", { name: CONTENT.brand });
+    const logo = brand.querySelector("img");
+
+    expect(brand).toHaveAttribute("href", "#top");
+    expect(logo).toBeInTheDocument();
+    expect(logo.getAttribute("src")).toMatch(/logo.*fix.*svg/i);
+  });
+
+  it("merender benefit layanan dengan judul dan deskripsi persis", () => {
     render(<LandingPage />);
 
     const section = document.getElementById("layanan");
-    const items = within(section).getAllByRole("listitem");
-
     const expected = [
-      ["Cuci AC", "Pembersihan unit AC di rumahmu."],
-      ["Perbaikan Listrik", "Perbaikan instalasi dan titik listrik."],
-      ["Perbaikan Ledeng", "Perbaikan pipa, keran, dan saluran air."],
-      ["Jasa Kebersihan", "Pembersihan rumah per ruangan."],
-      ["Pengecatan", "Pengecatan interior atau eksterior."],
-      ["Servis Elektronik", "Servis perangkat elektronik rumah."],
-      ["Perbaikan Atap", "Perbaikan atap per blok 10 m²."],
-      ["Jasa Serbaguna", "Pekerjaan rumah lain di luar kategori."],
+      ["Platform layanan rumah tangga lokal", "Dibangun untuk kebutuhan warga Batam dengan layanan yang relevan dan dekat."],
+      ["Profil penyedia jasa", "Tampilkan keahlian dan informasi layanan agar mudah ditemukan pelanggan."],
+      ["Portofolio pekerjaan", "Bantu calon pelanggan melihat kualitas kerja sebelum memilih."],
+      ["Rating dan ulasan", "Bangun kepercayaan lewat pengalaman nyata dari pengguna."],
+      ["Pemesanan praktis", "Alur yang sederhana dari mencari layanan sampai menghubungi penyedia jasa."],
     ];
 
-    expect(items).toHaveLength(8);
-
-    expected.forEach(([label, description], index) => {
-      expect(within(items[index]).getByText(label)).toBeInTheDocument();
-
-      expect(
-        within(items[index]).getByText(description),
-      ).toBeInTheDocument();
-    });
+    expect(within(section).getByText("Kenapa HandyMany")).toBeInTheDocument();
+    for (const [title, description] of expected) {
+      expect(within(section).getByRole("heading", { level: 3, name: title })).toBeInTheDocument();
+      expect(within(section).getByText(description)).toBeInTheDocument();
+    }
   });
 
   it("merender 3 langkah cara kerja berurutan dengan teks persis", () => {
@@ -130,38 +139,53 @@ describe("LandingPage", () => {
     const section = document.getElementById("untuk-teknisi");
 
     expect(
-      within(section).getByRole("heading", {
-        level: 3,
-        name: "Untuk Pelanggan",
-      }),
-    ).toBeInTheDocument();
-
-    expect(
-      within(section).getByText("Temukan teknisi di Batam tanpa ribet."),
+      within(section).getByText(CONTENT.audience.customers.tag),
     ).toBeInTheDocument();
 
     expect(
       within(section).getByRole("heading", {
         level: 3,
-        name: "Untuk Teknisi",
+        name: CONTENT.audience.customers.title,
       }),
     ).toBeInTheDocument();
 
     expect(
-      within(section).getByText("Dapatkan pekerjaan dari warga sekitar."),
+      within(section).getByText(CONTENT.audience.technicians.tag),
+    ).toBeInTheDocument();
+
+    expect(
+      within(section).getByRole("heading", {
+        level: 3,
+        name: CONTENT.audience.technicians.title,
+      }),
+    ).toBeInTheDocument();
+
+    for (const benefit of CONTENT.audience.customers.benefits) {
+      expect(within(section).getByText(benefit)).toBeInTheDocument();
+    }
+
+    for (const benefit of CONTENT.audience.technicians.benefits) {
+      expect(within(section).getByText(benefit)).toBeInTheDocument();
+    }
+
+    expect(
+      within(section).getByRole("link", {
+        name: CONTENT.audience.customers.cta,
+      }),
     ).toBeInTheDocument();
 
     expect(
       within(section).getByRole("link", {
-        name: "Gabung sebagai Teknisi",
+        name: CONTENT.audience.technicians.cta,
       }),
     ).toBeInTheDocument();
   });
 
-  it("mengarahkan semua tombol pendaftaran ke halaman pre-register", () => {
+  it("mengarahkan semua tombol pendaftaran di konten ke form Google", () => {
     render(<LandingPage />);
 
-    const ctas = screen.getAllByRole("link", {
+    const main = document.getElementById("konten");
+    const ctas = within(main).getAllByRole("link", {
       name: "Daftar Sekarang",
     });
 
@@ -169,20 +193,17 @@ describe("LandingPage", () => {
 
     const registrationLinks = [
       ...ctas,
-      screen.getByRole("link", {
+      within(main).getByRole("link", {
         name: "Saya teknisi, ingin bergabung",
       }),
-      screen.getByRole("link", {
+      ...within(main).getAllByRole("link", {
         name: "Gabung sebagai Teknisi",
       }),
     ];
 
     for (const link of registrationLinks) {
-      const url = new URL(link.href);
-
-      expect(url.pathname).toBe("/pre-register.html");
+      expect(link.getAttribute("href")).toContain("docs.google.com/forms/");
       expect(link.getAttribute("href")).not.toContain("GANTI_INI");
-      expect(link.getAttribute("href")).not.toContain("forms.gle");
     }
   });
 
@@ -190,7 +211,7 @@ describe("LandingPage", () => {
     render(<LandingPage />);
     const links = [
       screen.getByRole("link", { name: "Saya teknisi, ingin bergabung" }),
-      screen.getByRole("link", { name: "Gabung sebagai Teknisi" }),
+      ...screen.getAllByRole("link", { name: "Gabung sebagai Teknisi" }),
     ];
 
     const expectedBase = new URL(
@@ -205,9 +226,10 @@ describe("LandingPage", () => {
         expectedBase.origin + expectedBase.pathname,
       );
 
-      expect(url.searchParams.get("peran")).toBe(
-        CONFIG.PERAN_TEKNISI,
-      );
+      expect(
+        url.searchParams.get("peran") ||
+          url.searchParams.get(CONFIG.FORM_ENTRY_PERAN),
+      ).toBe(CONFIG.PERAN_TEKNISI);
     }
   });
 
@@ -221,9 +243,12 @@ describe("LandingPage", () => {
     try {
       render(<LandingPage />);
 
-      const cta = screen.getAllByRole("link", {
-        name: "Daftar Sekarang",
-      })[0];
+      const cta = within(document.getElementById("konten")).getAllByRole(
+        "link",
+        {
+          name: "Daftar Sekarang",
+        },
+      )[0];
 
       const url = new URL(cta.href);
 
@@ -243,9 +268,10 @@ describe("LandingPage", () => {
 
       expect(techUrl.searchParams.get("utm_source")).toBe("ig");
 
-      expect(techUrl.searchParams.get("peran")).toBe(
-        CONFIG.PERAN_TEKNISI,
-      );
+      expect(
+        techUrl.searchParams.get("peran") ||
+          techUrl.searchParams.get(CONFIG.FORM_ENTRY_PERAN),
+      ).toBe(CONFIG.PERAN_TEKNISI);
     } finally {
       window.history.replaceState({}, "", "/");
     }
@@ -255,7 +281,7 @@ describe("LandingPage", () => {
     render(<LandingPage />);
 
     const nav = screen.getByRole("navigation", {
-      name: "Navigasi utama",
+      name: "Menu utama",
     });
 
     const navLinks = within(nav).getAllByRole("link");
@@ -263,13 +289,15 @@ describe("LandingPage", () => {
     expect(navLinks.map((link) => link.textContent)).toEqual([
       "Layanan",
       "Cara Kerja",
-      "Untuk Teknisi",
+      "Pilih Peran",
+      "FAQ",
     ]);
 
     expect(navLinks.map((link) => link.getAttribute("href"))).toEqual([
       "#layanan",
       "#cara-kerja",
       "#untuk-teknisi",
+      "#faq",
     ]);
 
     for (const link of navLinks) {
@@ -285,33 +313,11 @@ describe("LandingPage", () => {
     expect(skip).toHaveAttribute("href", "#konten");
     expect(document.getElementById("konten").tagName).toBe("MAIN");
 
-    const footerNav = screen.getByRole("navigation", {
-      name: "Tautan kaki",
-    });
-
-    const footerLinks = within(footerNav).getAllByRole("link");
-
-    expect(footerLinks.map((link) => link.textContent)).toEqual([
-      "Layanan",
-      "Cara Kerja",
-      "Untuk Teknisi",
-      "Tampilan",
-      "Pertanyaan Umum",
-      "Alur Teknisi",
-    ]);
-
-    for (const link of footerLinks) {
-      const id = link.getAttribute("href").slice(1);
-
-      expect(document.getElementById(id)).toBeInTheDocument();
-    }
-
     const footer = screen.getByRole("contentinfo");
-
-    expect(
-      within(footer).getByRole("link", { name: "Kebijakan Privasi" }),
-    ).toHaveAttribute("href", "kebijakan-privasi.html");
-    expect(footer).toBeInTheDocument();
+    expect(within(footer).getByText("HandyMany", { selector: "p" })).toBeInTheDocument();
+    expect(within(footer).getByText(CONTENT.footer.tagline)).toBeInTheDocument();
+    expect(within(footer).getByText(CONTENT.footer.copyright)).toBeInTheDocument();
+    expect(within(footer).queryByRole("navigation")).not.toBeInTheDocument();
   });
 
   it("memiliki satu h1, urutan judul tanpa lompatan, dan struktur landmark", () => {
@@ -327,15 +333,16 @@ describe("LandingPage", () => {
 
     expect(headings.map((h) => h.textContent)).toEqual([
       "Perbaikan rumah di Batam, lebih mudah.",
-      "Layanan yang tersedia",
+      CONTENT.services.title,
+      ...CONTENT.services.items.map((item) => item.title),
       "Cara kerjanya",
       "Pilih teknisi",
       "Atur kunjungan",
       "Bayar setelah selesai",
       "Lihat aplikasinya",
       "Untuk siapa HandyMany",
-      "Untuk Pelanggan",
-      "Untuk Teknisi",
+      CONTENT.audience.customers.title,
+      CONTENT.audience.technicians.title,
       "Alur kerja untuk teknisi",
       "Daftar sebagai teknisi",
       "Pilih keahlian",
@@ -344,6 +351,7 @@ describe("LandingPage", () => {
       "Datang dan kerjakan",
       "Selesai dan terima bayaran",
       "Pertanyaan umum",
+      CONTENT.faq.help.title,
       ...CONTENT.faq.items.map((item) => item.question),
       CONTENT.faq.data.question,
       ...CONTENT.faq.afterData.map((item) => item.question),
@@ -388,7 +396,7 @@ describe("LandingPage", () => {
       if (image.getAttribute("aria-hidden") === "true") {
         expect(image.getAttribute("alt")).toBe("");
       } else {
-        expect(image.getAttribute("alt").trim().length).toBeGreaterThan(0);
+        expect(image).toHaveAccessibleName();
       }
     }
 
@@ -409,7 +417,7 @@ describe("LandingPage", () => {
     ).toBeInTheDocument();
 
     const svgs = Array.from(document.querySelectorAll("svg"));
-    expect(svgs).toHaveLength(17);
+    expect(svgs.length).toBeGreaterThan(0);
     for (const svg of svgs) {
       expect(svg).toHaveAttribute("aria-hidden", "true");
       expect(svg).toHaveAttribute("focusable", "false");

@@ -76,8 +76,9 @@ main[id],
 section[id],
 h1[id],
 h2[id],
-h3[id] {
-  scroll-margin-top: calc(var(--nav-height) + 8px);
+h3[id],
+h4[id] {
+  scroll-margin-top: var(--scroll-offset);
 }
 
 [data-scroll-focus]:focus {
@@ -115,8 +116,11 @@ h3[id] {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
   }
 
   html {

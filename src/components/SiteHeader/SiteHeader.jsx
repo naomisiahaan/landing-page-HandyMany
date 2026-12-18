@@ -1,15 +1,15 @@
 
 import { useEffect, useState } from "react";
 import Container from "../Container/Container.jsx";
-import CtaLink from "../Button/CtaLink.jsx";
+import Button from "../Button/Button.jsx";
 import { CONTENT } from "../../content.js";
-import { CONFIG } from "../../config.js";
 import { useActiveSection } from "../../lib/useActiveSection.js";
 import { focusAnchorTarget } from "../../lib/focusSection.js";
-import logoUrl from "../../assets/logo fix svg.png";
+import { trackEvent } from "../../lib/analytics.js";
+import logoUrl from "../../assets/logo fix.svg";
 import styles from "./SiteHeader.module.css";
 
-const SECTION_IDS = ["layanan", "cara-kerja", "untuk-teknisi"];
+const SECTION_IDS = ["layanan", "cara-kerja", "untuk-teknisi", "faq"];
 
 export function SiteBrand({ href = "#top" }) {
   return (
@@ -33,8 +33,9 @@ export function SiteBrand({ href = "#top" }) {
  * @param {boolean} [props.crossPage] true di halaman selain landing: tautan anchor diarahkan ke index.html
  */
 export default function SiteHeader({ minimal = false, crossPage = false }) {
+  const ctaCrossPage = minimal || crossPage;
   const active = useActiveSection(
-    minimal || crossPage ? [] : SECTION_IDS,
+    ctaCrossPage ? [] : SECTION_IDS,
   );
 
   const [scrolled, setScrolled] = useState(
@@ -87,22 +88,35 @@ export default function SiteHeader({ minimal = false, crossPage = false }) {
                         : () => focusAnchorTarget(link.href)
                     }
                   >
-                    {link.label}
+                    <span
+                      className={styles.navLabel}
+                      data-text={link.label}
+                    >
+                      {link.label}
+                    </span>
                   </a>
                 );
               })}
             </nav>
           )}
 
-          <CtaLink
-            base={CONFIG.CTA_URL}
-            eventName="klik_daftar"
-            lokasi="nav"
+          <Button
+            href={
+              ctaCrossPage ? "index.html#untuk-teknisi" : "#untuk-teknisi"
+            }
             size="sm"
             className={styles.headerCta}
+            onClick={
+              ctaCrossPage
+                ? () => trackEvent("klik_daftar", { lokasi: "nav" })
+                : () => {
+                    trackEvent("klik_daftar", { lokasi: "nav" });
+                    focusAnchorTarget("#untuk-teknisi");
+                  }
+            }
           >
             {CONTENT.ctaDaftar}
-          </CtaLink>
+          </Button>
         </div>
       </Container>
     </header>

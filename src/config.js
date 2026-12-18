@@ -6,9 +6,9 @@ export const GOOGLE_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSf2VKQBnXsM-mWEwgbQX79T1T_BN2M1I5Fa7ZP8dz-UsNHelg/viewform";
 
 export const CONFIG = {
-  CTA_URL: "/pre-register.html",
-  CTA_TEKNISI_URL: "/pre-register.html?peran=Mitra",
-  UNDUH_URL: "/pre-register.html",
+  CTA_URL: "https://docs.google.com/forms/d/e/1FAIpQLSf2VKQBnXsM-mWEwgbQX79T1T_BN2M1I5Fa7ZP8dz-UsNHelg/viewform",
+  CTA_TEKNISI_URL: "https://docs.google.com/forms/d/e/1FAIpQLSf2VKQBnXsM-mWEwgbQX79T1T_BN2M1I5Fa7ZP8dz-UsNHelg/viewform",
+  UNDUH_URL: "https://docs.google.com/forms/d/e/1FAIpQLSf2VKQBnXsM-mWEwgbQX79T1T_BN2M1I5Fa7ZP8dz-UsNHelg/viewform",
   GOOGLE_FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLSf2VKQBnXsM-mWEwgbQX79T1T_BN2M1I5Fa7ZP8dz-UsNHelg/viewform",
   FORM_ENTRY_SUMBER: null,
   FORM_ENTRY_PERAN: "entry.664295309",

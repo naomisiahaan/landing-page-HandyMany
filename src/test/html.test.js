@@ -25,7 +25,7 @@ describe("HTML statis", () => {
     expect(index).toContain("Pilih teknisi, atur jadwal kunjungan");
     expect(index).toContain("Versi uji coba untuk Android.");
     expect(index).toContain("<noscript>");
-    expect(index).toContain('href="/pre-register.html"');
+    expect(index).toContain("docs.google.com/forms/");
     expect(index).not.toContain("GANTI_INI");
     expect(index).not.toContain("forms.gle");
     expect(index).toContain('<div id="root"></div>');
@@ -61,6 +61,8 @@ describe("HTML statis", () => {
     expect(notFound).toContain("Halaman tidak ditemukan");
     expect(notFound).toContain('href="/"');
     expect(notFound).toContain("Kembali ke beranda");
+    expect(notFound).toContain('<header class="site-header">');
+    expect(notFound).toContain("Lewati ke konten utama");
     expect(notFound).not.toContain("<script");
   });
 
