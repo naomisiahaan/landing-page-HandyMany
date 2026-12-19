@@ -58,7 +58,7 @@ Karena meta dan berkas statis tidak melewati React, ganti juga nilai berikut saa
 
 ## Struktur halaman & perilaku
 
-Urutan bagian di landing: Hero → Layanan (`#layanan`) → Cara kerja (`#cara-kerja`) → Tampilan (`#tampilan`) → Untuk siapa (`#untuk-teknisi`) → Pertanyaan umum (`#faq`) → Penutup (`#siap-mencoba`) → Footer. Navigasi utama tetap tiga tautan; footer menambahkan `Tampilan` dan `Pertanyaan Umum`.
+Urutan bagian di landing: Hero -> Layanan (#layanan) -> Cara kerja (#cara-kerja, berisi alur pelanggan dan alur kerja teknisi) -> Tampilan (#tampilan) -> Untuk siapa (#untuk-teknisi) -> Pertanyaan umum (#faq) -> Penutup (#siap-mencoba) -> Footer.
 
 - **Tampilan aplikasi**: di mobile/tablet (`< 900px`) berupa carousel geser horizontal dengan `scroll-snap` dan sebagian kartu berikutnya terlihat. Tombol panah 48px dapat dioperasikan dengan klik, Enter/Spasi, panah kiri/kanan, Home, dan End. Di desktop (`>= 900px`) tampil sebagai grid 3 kolom dan tombol disembunyikan.
 - **Pertanyaan umum**: enam `<details>/<summary>` (lima pertanyaan + satu pertanyaan data) tertutup secara default. Klik serta Enter/Spasi berfungsi; handler keyboard pada `summary` mencegah toggle ganda. Ikon plus/minus dibuat dengan CSS.

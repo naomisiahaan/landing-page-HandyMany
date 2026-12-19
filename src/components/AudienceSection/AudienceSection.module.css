@@ -1,4 +1,4 @@
-.section {
+﻿.section {
   padding-block: var(--section-pad);
   background-color: var(--color-surface);
 }
@@ -12,9 +12,9 @@
 
 .roleCard,
 .roleCardNavy {
-  padding: 34px 30px;
+  padding: 40px 34px;
   border: 1px solid var(--color-border);
-  border-radius: 24px;
+  border-radius: 28px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -31,11 +31,7 @@
 
 .roleCardNavy {
   border-color: #1a5486;
-  background: linear-gradient(
-    160deg,
-    #124a7a 0%,
-    #152b43 100%
-  );
+  background: linear-gradient(160deg, #124a7a 0%, #152b43 100%);
 }
 
 .roleTag,
@@ -68,13 +64,8 @@
   max-width: 420px;
 }
 
-.roleTitle {
-  color: var(--color-navy);
-}
-
-.roleTitleLight {
-  color: #fff;
-}
+.roleTitle { color: var(--color-navy); }
+.roleTitleLight { color: #fff; }
 
 .roleList,
 .roleListLight {
@@ -96,13 +87,8 @@
   line-height: 1.7;
 }
 
-.roleList li {
-  color: #415a73;
-}
-
-.roleListLight li {
-  color: rgba(255, 255, 255, 0.9);
-}
+.roleList li { color: #415a73; }
+.roleListLight li { color: rgba(255, 255, 255, 0.9); }
 
 .roleList svg {
   width: 22px;
@@ -120,6 +106,40 @@
   margin-top: 1px;
 }
 
+.benefitText {
+  display: inline;
+}
+
+.badgeSoon {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #d7e7f8;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.cta {
+  margin-top: auto;
+}
+
+.arrow {
+  margin-left: 10px;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.roleCardNavy .cta:focus-visible {
+  outline-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2);
+}
+
 .roleCard:hover {
   transform: translateY(-4px);
   border-color: #c9dcf2;
@@ -128,9 +148,7 @@
 
 .roleCardNavy:hover {
   transform: translateY(-4px);
-  box-shadow:
-    0 0 0 3px rgba(11, 99, 206, 0.18),
-    0 20px 40px rgba(21, 43, 67, 0.2);
+  box-shadow: 0 0 0 3px rgba(11, 99, 206, 0.18), 0 20px 40px rgba(21, 43, 67, 0.2);
 }
 
 @media (min-width: 768px) {
@@ -148,12 +166,18 @@
   }
 }
 
+@media (max-width: 640px) {
+  .roleCard,
+  .roleCardNavy {
+    padding: 30px 22px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .roleCard,
   .roleCardNavy {
     transition: none;
   }
-
   .roleCard:hover,
   .roleCardNavy:hover {
     transform: none;

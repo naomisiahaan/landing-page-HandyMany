@@ -3,10 +3,43 @@
   background-color: var(--color-bg);
 }
 
-.title {
+.head {
+  max-width: 42rem;
   margin-bottom: var(--space-8);
+}
+
+.eyebrow {
+  margin-bottom: var(--space-3);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
   font-size: var(--text-h2);
   font-weight: 700;
+}
+
+.subtitle {
+  margin-top: var(--space-3);
+  color: #4e5d73;
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+
+.block {
+  margin-bottom: var(--space-4);
+}
+
+.groupLabel {
+  color: var(--color-primary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .list {
@@ -16,15 +49,114 @@
   list-style: none;
 }
 
+.divider {
+  height: 1px;
+  margin-block: var(--space-10);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-border) 12%,
+    var(--color-border) 88%,
+    transparent
+  );
+}
+
+.techHead {
+  max-width: 42rem;
+  margin-bottom: var(--space-8);
+}
+
+.techTitle {
+  margin-top: var(--space-2);
+  font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-8);
+}
+
+.group {
+  position: relative;
+  min-width: 0;
+}
+
+.subGroupLabel {
+  margin-bottom: var(--space-4);
+  padding-left: 80px;
+  color: #4e5d73;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rowArrow {
+  display: none;
+}
+
+.ctaRow {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-8);
+}
+
 @media (min-width: 768px) {
-  .title {
-    margin-bottom: var(--space-12);
+  .head {
+    margin-bottom: var(--space-10);
   }
 }
 
 @media (min-width: 900px) {
+  .head {
+    margin-bottom: var(--space-12);
+  }
+
   .list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-6);
+  }
+
+  .divider {
+    margin-block: var(--space-12);
+  }
+
+  .techHead {
+    margin-bottom: var(--space-10);
+  }
+
+  .subGroupLabel {
+    padding-left: 0;
+  }
+
+  .rowArrow {
+    position: absolute;
+    top: -28px;
+    left: 47px;
+    display: block;
+    width: 2px;
+    height: 16px;
+    background-color: var(--color-primary);
+  }
+
+  .rowArrow::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+    transform: translate(-50%, 50%) rotate(45deg);
+  }
+
+  .ctaRow {
+    margin-top: var(--space-12);
   }
 }

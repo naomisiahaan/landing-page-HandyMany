@@ -2,14 +2,16 @@
 import { useEffect, useState } from "react";
 import Container from "../Container/Container.jsx";
 import Button from "../Button/Button.jsx";
+import CtaLink from "../Button/CtaLink.jsx";
 import { CONTENT } from "../../content.js";
+import { CONFIG } from "../../config.js";
 import { useActiveSection } from "../../lib/useActiveSection.js";
 import { focusAnchorTarget } from "../../lib/focusSection.js";
 import { trackEvent } from "../../lib/analytics.js";
 import logoUrl from "../../assets/logo fix.svg";
 import styles from "./SiteHeader.module.css";
 
-const SECTION_IDS = ["layanan", "cara-kerja", "untuk-teknisi", "faq"];
+const SECTION_IDS = ["layanan", "cara-kerja", "peran", "faq"];
 
 export function SiteBrand({ href = "#top" }) {
   return (
@@ -31,12 +33,13 @@ export function SiteBrand({ href = "#top" }) {
  * @param {Object} props
  * @param {boolean} [props.minimal] true di halaman terima kasih: tanpa tautan bagian
  * @param {boolean} [props.crossPage] true di halaman selain landing: tautan anchor diarahkan ke index.html
+ * @param {string} [props.activeHref] paksa tautan nav aktif (mis. "#peran" di halaman Isi Aplikasi)
+ * @param {boolean} [props.ctaToForm] arahkan CTA ke form pendaftaran (halaman Isi Aplikasi)
  */
-export default function SiteHeader({ minimal = false, crossPage = false }) {
+export default function SiteHeader({ minimal = false, crossPage = false, activeHref, ctaToForm = false }) {
   const ctaCrossPage = minimal || crossPage;
-  const active = useActiveSection(
-    ctaCrossPage ? [] : SECTION_IDS,
-  );
+  const activeSection = useActiveSection(ctaCrossPage ? [] : SECTION_IDS);
+  const active = activeHref ? activeHref.slice(1) : activeSection;
 
   const [scrolled, setScrolled] = useState(
     () => typeof window !== "undefined" && window.scrollY > 8,
@@ -100,23 +103,33 @@ export default function SiteHeader({ minimal = false, crossPage = false }) {
             </nav>
           )}
 
-          <Button
-            href={
-              ctaCrossPage ? "index.html#untuk-teknisi" : "#untuk-teknisi"
-            }
-            size="sm"
-            className={styles.headerCta}
-            onClick={
-              ctaCrossPage
-                ? () => trackEvent("klik_daftar", { lokasi: "nav" })
-                : () => {
-                    trackEvent("klik_daftar", { lokasi: "nav" });
-                    focusAnchorTarget("#untuk-teknisi");
-                  }
-            }
-          >
-            {CONTENT.ctaDaftar}
-          </Button>
+          {ctaToForm ? (
+            <CtaLink
+              base={CONFIG.CTA_URL}
+              eventName="klik_daftar"
+              lokasi="nav"
+              size="sm"
+              className={styles.headerCta}
+            >
+              {CONTENT.ctaDaftar}
+            </CtaLink>
+          ) : (
+            <Button
+              href={ctaCrossPage ? "index.html#peran" : "#peran"}
+              size="sm"
+              className={styles.headerCta}
+              onClick={
+                ctaCrossPage
+                  ? () => trackEvent("klik_daftar", { lokasi: "nav" })
+                  : () => {
+                      trackEvent("klik_daftar", { lokasi: "nav" });
+                      focusAnchorTarget("#peran");
+                    }
+              }
+            >
+              {CONTENT.ctaDaftar}
+            </Button>
+          )}
         </div>
       </Container>
     </header>

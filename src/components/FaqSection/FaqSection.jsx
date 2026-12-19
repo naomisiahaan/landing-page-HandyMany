@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import Container from "../Container/Container.jsx";
 import Section from "../Section/Section.jsx";
 import Reveal from "../Reveal/Reveal.jsx";
@@ -36,7 +36,6 @@ export default function FaqSection() {
   const { help } = faq;
   const items = [
     ...faq.items,
-    ...(faq.data ? [faq.data] : []),
     ...(faq.afterData ?? []),
   ];
   const [openId, setOpenId] = useState(
@@ -168,3 +167,4 @@ export default function FaqSection() {
     </Section>
   );
 }
+

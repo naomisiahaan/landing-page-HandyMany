@@ -1,4 +1,4 @@
-import Container from "../Container/Container.jsx";
+﻿import Container from "../Container/Container.jsx";
 import { CONTENT } from "../../content.js";
 import logoUrl from "../../assets/logo fix.svg";
 import styles from "./SiteFooter.module.css";
@@ -25,7 +25,10 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <p className={styles.copy}>{footer.copyright}</p>
+        <div className={styles.meta}>
+          <a className={styles.link} href="aplikasi.html">Isi Aplikasi</a>
+          <p className={styles.copy}>{footer.copyright}</p>
+        </div>
       </Container>
     </footer>
   );

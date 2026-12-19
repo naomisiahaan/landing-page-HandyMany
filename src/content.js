@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Semua teks yang tampil di halaman. Komponen hanya merender; ubah kata-kata di sini.
  */
 export const CONTENT = {
@@ -8,13 +8,13 @@ export const CONTENT = {
   navLinks: [
     { label: "Layanan", href: "#layanan" },
     { label: "Cara Kerja", href: "#cara-kerja" },
-    { label: "Pilih Peran", href: "#untuk-teknisi" },
+    { label: "Pilih Peran", href: "#peran" },
     { label: "FAQ", href: "#faq" },
   ],
   ctaDaftar: "Daftar Sekarang",
   hero: {
     badge: "Early Access",
-    title: "Jadilah Bagian dari Perjalanan HandyMany!.",
+    title: "Jadilah Bagian dari Perjalanan HandyMany!",
     lead: "Pilih teknisi, atur jadwal kunjungan, dan bayar langsung ke teknisi setelah pekerjaan selesai.",
     techLink: "Saya teknisi, ingin bergabung",
     imageAlt: "Tampilan aplikasi HandyMany",
@@ -54,7 +54,11 @@ export const CONTENT = {
     ],
   },
   howItWorks: {
-    title: "Cara kerjanya",
+    eyebrow: "Cara kerja",
+    title: "Mudah untuk pelanggan, jelas untuk teknisi",
+    subtitle:
+      "Lihat alur pemesanan bagi pengguna dan alur kerja bagi teknisi dalam satu tempat.",
+    customerLabel: "Untuk pelanggan",
     steps: [
       {
         title: "Pilih teknisi",
@@ -88,7 +92,7 @@ export const CONTENT = {
       cta: "Daftar Sekarang",
     },
     technicians: {
-      tag: "Teknisi/Penyedia Jasa",
+      tag: "Teknisi",
       title: "Kembangkan peluang usahamu bersama HandyMany.",
       benefits: [
         "Daftar dan pilih keahlianmu",
@@ -99,6 +103,7 @@ export const CONTENT = {
     },
   },
   technicianFlow: {
+    label: "Untuk teknisi",
     title: "Alur kerja untuk teknisi",
     subtitle: "Dari mendaftar sampai menerima pembayaran, begini prosesnya.",
     cta: "Gabung sebagai Teknisi",
@@ -212,8 +217,8 @@ export const CONTENT = {
     cta: "Daftar Sekarang",
   },
   footer: {
-    tagline: "Home Service Marketplace · Batam",
-    copyright: "© 2026 HandyMany. Semua hak dilindungi.",
+    tagline: "Home Service Marketplace Â· Batam",
+    copyright: "Â© 2026 HandyMany. Semua hak dilindungi.",
   },
   privacy: {
     title: "Kebijakan Privasi",
@@ -323,3 +328,4 @@ export const SCREENSHOTS = {
     },
   ],
 };
+

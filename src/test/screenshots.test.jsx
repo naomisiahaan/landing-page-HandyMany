@@ -3,14 +3,14 @@ import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 
 import LandingPage from "../pages/LandingPage.jsx";
-import { SCREENSHOTS } from "../content.js";
+import { CONTENT, SCREENSHOTS } from "../content.js";
 
 describe("Screenshots dengan aset tersedia", () => {
   it("menampilkan dua screenshot aplikasi pada hero", () => {
     render(<LandingPage />);
 
     const hero = screen.getByRole("region", {
-      name: "Perbaikan rumah di Batam, lebih mudah.",
+      name: CONTENT.hero.title,
     });
 
     const userImage = within(hero).getByRole("img", {

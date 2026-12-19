@@ -1,4 +1,4 @@
-
+﻿
 /**
  * Semua ikon SVG inline. Dekoratif: aria-hidden dan focusable="false".
  * @param {{ children: React.ReactNode, className?: string }} props
@@ -293,6 +293,6 @@ export const FAQ_ICONS = [
   MapPinIcon,
   ReceiptIcon,
   DownloadIcon,
-  ShieldCheckIcon,
   WrenchIcon,
 ];
+

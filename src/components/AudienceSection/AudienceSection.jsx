@@ -1,19 +1,23 @@
-import Container from "../Container/Container.jsx";
+﻿import Container from "../Container/Container.jsx";
 import Section from "../Section/Section.jsx";
 import Reveal from "../Reveal/Reveal.jsx";
-import CtaLink from "../Button/CtaLink.jsx";
+import Button from "../Button/Button.jsx";
 import { CheckCircleIcon } from "../Icons.jsx";
 import { CONTENT } from "../../content.js";
-import { CONFIG } from "../../config.js";
+import { trackEvent } from "../../lib/analytics.js";
+import { ROLES } from "../../data/appTour.js";
 import styles from "./AudienceSection.module.css";
 
-function Benefits({ items, light = false }) {
+function Benefits({ items, light = false, soonIndex = -1 }) {
   return (
     <ul className={light ? styles.roleListLight : styles.roleList}>
-      {items.map((item) => (
+      {items.map((item, index) => (
         <li key={item}>
           <CheckCircleIcon />
-          <span>{item}</span>
+          <span className={styles.benefitText}>
+            {item}
+            {index === soonIndex && <span className={styles.badgeSoon}>Segera hadir</span>}
+          </span>
         </li>
       ))}
     </ul>
@@ -22,16 +26,18 @@ function Benefits({ items, light = false }) {
 
 export default function AudienceSection() {
   const { audience } = CONTENT;
+  const techRole = ROLES.find((r) => r.id === "teknisi");
+  const lastAvailable = techRole ? techRole.features.map((f) => f.status).lastIndexOf("tersedia") : -1;
+  const techPostRegSoon = techRole
+    ? techRole.features.slice(lastAvailable + 1).some((f) => f.status === "segera")
+    : false;
+  const techSoonIndex = techPostRegSoon ? 2 : -1;
 
   return (
-    <Section
-      id="untuk-teknisi"
-      labelledBy="audience-title"
-      className={styles.section}
-    >
+    <Section id="peran" labelledBy="peran-title" className={styles.section}>
       <Container>
         <Reveal>
-          <h2 id="audience-title" className="visually-hidden">
+          <h2 id="peran-title" className="visually-hidden">
             {audience.hiddenTitle}
           </h2>
         </Reveal>
@@ -39,41 +45,32 @@ export default function AudienceSection() {
         <Reveal className={styles.roleGrid} stagger>
           <article className={styles.roleCard} data-reveal-item>
             <span className={styles.roleTag}>{audience.customers.tag}</span>
-
             <h3 className={styles.roleTitle}>{audience.customers.title}</h3>
-
             <Benefits items={audience.customers.benefits} />
-
-            <CtaLink
-              base={CONFIG.CTA_URL}
-              eventName="klik_daftar"
-              lokasi="kartu_pelanggan"
+            <Button
+              href="aplikasi.html#pengguna"
               fullWidth
+              className={styles.cta}
+              onClick={() => trackEvent("lihat_detail", { peran: "pengguna", lokasi: "kartu_peran" })}
             >
-              {audience.customers.cta}
-            </CtaLink>
+              Lihat detail
+              <span className={styles.arrow} aria-hidden="true">→</span>
+            </Button>
           </article>
 
           <article className={styles.roleCardNavy} data-reveal-item>
-            <span className={styles.roleTagLight}>
-              {audience.technicians.tag}
-            </span>
-
-            <h3 className={styles.roleTitleLight}>
-              {audience.technicians.title}
-            </h3>
-
-            <Benefits items={audience.technicians.benefits} light />
-
-            <CtaLink
-              base={CONFIG.CTA_TEKNISI_URL}
-              peran={CONFIG.PERAN_TEKNISI}
-              eventName="klik_teknisi"
-              lokasi="kartu_teknisi"
+            <span className={styles.roleTagLight}>{audience.technicians.tag}</span>
+            <h3 className={styles.roleTitleLight}>{audience.technicians.title}</h3>
+            <Benefits items={audience.technicians.benefits} light soonIndex={techSoonIndex} />
+            <Button
+              href="aplikasi.html#teknisi"
               fullWidth
+              className={styles.cta}
+              onClick={() => trackEvent("lihat_detail", { peran: "teknisi", lokasi: "kartu_peran" })}
             >
-              {audience.technicians.cta}
-            </CtaLink>
+              Lihat detail
+              <span className={styles.arrow} aria-hidden="true">→</span>
+            </Button>
           </article>
         </Reveal>
       </Container>

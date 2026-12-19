@@ -75,21 +75,21 @@
 .phone[data-mode="asset"] {
   width: clamp(210px, 55vw, 260px);
   max-width: 100%;
-  padding: 10px;
-  border-radius: 40px;
-  background-color: var(--color-navy);
+  padding: 14px 8px 10px;
+  border-radius: 28px;
+  background-color: #111f2f;
 }
 
 .phone[data-mode="asset"]::after {
   content: "";
   position: absolute;
-  top: 10px;
+  top: 5px;
   left: 50%;
   z-index: 2;
-  width: 84px;
-  height: 20px;
-  border-radius: 0 0 14px 14px;
-  background-color: var(--color-navy);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3a4f66;
   transform: translateX(-50%);
 }
 
@@ -106,6 +106,40 @@
 
 .phone[data-mode="asset"] .image {
   border-radius: 30px;
+}
+
+.screen {
+  overflow: hidden;
+  border-radius: 20px;
+  background: #eef4fc;
+  aspect-ratio: 9 / 20;
+}
+
+.phone[data-variant="tour"] {
+  width: clamp(220px, 60vw, 290px);
+  padding: 14px 8px 10px;
+  border-radius: 28px;
+  background-color: #111f2f;
+  filter: drop-shadow(0 16px 22px rgba(21, 43, 67, 0.18));
+}
+
+.phone[data-variant="tour"]::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  z-index: 2;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3a4f66;
+  transform: translateX(-50%);
+}
+
+.panel:global(.tourPhonePanel) {
+  min-height: 0;
+  padding: 28px 16px 34px;
+  background: transparent;
 }
 
 .placeholder {

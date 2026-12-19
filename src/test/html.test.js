@@ -1,4 +1,4 @@
-
+﻿
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -15,9 +15,7 @@ describe("HTML statis", () => {
 
   it("index.html memuat meta SEO, bahasa, dan noscript", () => {
     expect(index).toContain('<html lang="id">');
-    expect(index).toContain(
-      "<title>HandyMany – Jasa Perbaikan Rumah di Batam</title>",
-    );
+    expect(index).toContain('<title>HandyMany – Jasa Perbaikan Rumah di Batam</title>');
     expect(index).toContain('<meta name="theme-color" content="#0B63CE" />');
     expect(index).toContain('rel="canonical"');
     expect(index).toContain('property="og:title"');
@@ -40,7 +38,7 @@ describe("HTML statis", () => {
 
   it("kebijakan-privasi.html dapat diindeks dan memakai entri terpisah", () => {
     expect(privacy).toContain('<html lang="id">');
-    expect(privacy).toContain("<title>Kebijakan Privasi — HandyMany</title>");
+    expect(privacy).toContain('<title>Kebijakan Privasi — HandyMany</title>');
     expect(privacy).not.toContain("<title>HandyMany");
     expect(privacy).toContain('<meta name="robots" content="index, follow" />');
     expect(privacy).toContain(
@@ -82,9 +80,11 @@ describe("HTML statis", () => {
 
     const sitemap = read("public/sitemap.xml");
     expect(sitemap).toContain("<urlset");
-    expect((sitemap.match(/<url>/g) ?? []).length).toBe(2);
-    expect(sitemap).toContain("https://GANTI-DOMAIN.my.id/");
+    expect((sitemap.match(/<url>/g) ?? []).length).toBe(3);
+    expect(sitemap).toContain("aplikasi.html");
     expect(sitemap).toContain("kebijakan-privasi.html");
     expect(sitemap).not.toContain("terima-kasih");
   });
 });
+
+

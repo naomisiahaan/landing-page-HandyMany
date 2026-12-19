@@ -20,7 +20,7 @@ import styles from "./PreRegisterPage.module.css";
 const NAV = [
   { label: "Beranda", href: "#beranda" },
   { label: "Layanan", href: "#layanan" },
-  { label: "Untuk Teknisi/Penyedia Jasa", href: "#mitra" },
+  { label: "Untuk Teknisi", href: "#mitra" },
   { label: "FAQ", href: "#faq" },
 ];
 
@@ -136,7 +136,7 @@ export default function PreRegisterPage() {
   const pickRole = (nextRole) => {
     const roleLabel =
       nextRole === "mitra"
-        ? "Teknisi/Penyedia Jasa"
+        ? "Teknisi"
         : "Pengguna";
 
     setRole(nextRole);
@@ -425,7 +425,7 @@ export default function PreRegisterPage() {
                   <Button
                     onClick={() => pickRole("mitra")}
                   >
-                    Daftar sebagai Teknisi/Penyedia Jasa
+                    Daftar sebagai Teknisi
                   </Button>
                 </div>
               </div>
@@ -461,7 +461,7 @@ export default function PreRegisterPage() {
                     </div>
 
                     <span>
-                      Teknisi/Penyedia Jasa
+                      Teknisi
                     </span>
                   </div>
                 </div>
@@ -550,7 +550,7 @@ export default function PreRegisterPage() {
                 ].join(" ")}
               >
                 <span className={styles.roleTagLight}>
-                  Teknisi/Penyedia Jasa
+                  Teknisi
                 </span>
 
                 <h3 className={styles.roleTitleLight}>
@@ -579,7 +579,7 @@ export default function PreRegisterPage() {
                   onClick={() => pickRole("mitra")}
                   fullWidth
                 >
-                  Gabung sebagai Teknisi/Penyedia Jasa
+                  Gabung sebagai Teknisi
                 </Button>
               </article>
             </div>
@@ -634,7 +634,7 @@ export default function PreRegisterPage() {
 
                   <p className={styles.formPlaceholderText}>
                     Klik “Gabung sebagai Pengguna” atau
-                    “Gabung sebagai Teknisi/Penyedia Jasa”
+                    “Gabung sebagai Teknisi”
                     untuk menampilkan formulir yang sesuai.
                   </p>
 
@@ -995,7 +995,7 @@ export default function PreRegisterPage() {
           <Container className={styles.mitraBandInner}>
             <div>
               <p className={styles.mitraBandLabel}>
-                Untuk Teknisi/Penyedia Jasa
+                Teknisi
               </p>
 
               <h2

@@ -13,7 +13,7 @@ export const CONFIG = {
   FORM_ENTRY_SUMBER: null,
   FORM_ENTRY_PERAN: "entry.664295309",
   PERAN_PELANGGAN: "Pengguna Jasa",
-  PERAN_TEKNISI: "Teknisi/Penyedia Jasa",
+  PERAN_TEKNISI: "Teknisi",
   ANALYTICS: "none",
   SITE_URL: "https://GANTI-DOMAIN.my.id",
   KONTAK_WHATSAPP: null,

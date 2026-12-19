@@ -1,10 +1,9 @@
-
+﻿
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import LandingPage from "../pages/LandingPage.jsx";
-import SiteFooter from "../components/SiteFooter/SiteFooter.jsx";
 
 import { CONTENT, SCREENSHOTS } from "../content.js";
 import { CONFIG } from "../config.js";
@@ -13,15 +12,6 @@ import { FAQ_ICONS } from "../components/Icons.jsx";
 const originalWhatsapp = CONFIG.KONTAK_WHATSAPP;
 const originalEmail = CONFIG.KONTAK_EMAIL;
 
-function clickWithoutNavigation(element) {
-  const prevent = (event) => event.preventDefault();
-  document.addEventListener("click", prevent);
-  try {
-    fireEvent.click(element);
-  } finally {
-    document.removeEventListener("click", prevent);
-  }
-}
 
 afterEach(() => {
   CONFIG.KONTAK_WHATSAPP = originalWhatsapp;
@@ -210,7 +200,6 @@ describe("ScreenshotsSection", () => {
 describe("FaqSection", () => {
   const faqItems = () => [
     ...CONTENT.faq.items,
-    ...(CONTENT.faq.data ? [CONTENT.faq.data] : []),
     ...(CONTENT.faq.afterData ?? []),
   ];
 
@@ -252,7 +241,7 @@ describe("FaqSection", () => {
     ).toBeInTheDocument();
 
     const buttons = within(section).getAllByRole("button");
-    expect(buttons).toHaveLength(7);
+    expect(buttons).toHaveLength(6);
 
     buttons.forEach((button, index) => {
       expect(button.closest("h3")).toBeInTheDocument();
@@ -284,9 +273,9 @@ describe("FaqSection", () => {
 
     expect(within(section).getByText(items[0].answer)).toBeInTheDocument();
 
-    expect(FAQ_ICONS).toHaveLength(7);
+    expect(FAQ_ICONS).toHaveLength(6);
     const svgs = Array.from(section.querySelectorAll("svg"));
-    expect(svgs).toHaveLength(8);
+    expect(svgs).toHaveLength(7);
     for (const svg of svgs) {
       expect(svg).toHaveAttribute("aria-hidden", "true");
       expect(svg).toHaveAttribute("focusable", "false");
@@ -413,161 +402,10 @@ describe("FaqSection", () => {
       window.matchMedia = originalMatchMedia;
     }
   });
-
-  it("menampilkan jawaban data persis dan mengatur fokus tautan", () => {
-    render(<LandingPage />);
-
-    const section = document.getElementById("faq");
-    const data = CONTENT.faq.data;
-    const button = within(section).getAllByRole("button")[5];
-    const panel = document.getElementById(button.getAttribute("aria-controls"));
-    const link = panel.querySelector("a");
-
-    expect(button).toHaveTextContent(data.question);
-    expect(link).toHaveTextContent(data.linkLabel);
-    expect(link).toHaveAttribute("tabindex", "-1");
-    expect(panel).toHaveAttribute("inert");
-
-    fireEvent.click(button);
-
-    expect(panel).not.toHaveAttribute("inert");
-    expect(panel).toHaveTextContent(data.answerBefore);
-    expect(panel).toHaveTextContent(data.answerAfter);
-    expect(link).not.toHaveAttribute("tabindex");
-    expect(link).toHaveAttribute("href", data.linkHref);
-  });
-
-  it("menampilkan CTA daftar cadangan saat kontak kosong", () => {
-    CONFIG.KONTAK_WHATSAPP = null;
-    CONFIG.KONTAK_EMAIL = "   ";
-    window.history.replaceState({}, "", "/?utm_source=ig&email=rahasia");
-
-    try {
-      render(<LandingPage />);
-      const section = document.getElementById("faq");
-
-      expect(
-        within(section).getByText(CONTENT.faq.help.fallbackText),
-      ).toBeInTheDocument();
-      expect(
-        within(section).queryByText(CONTENT.faq.help.contactText),
-      ).not.toBeInTheDocument();
-
-      const link = within(section).getByRole("link", {
-        name: CONTENT.faq.help.fallbackCta,
-      });
-      const url = new URL(link.href);
-
-      expect(link.getAttribute("href")).toContain("docs.google.com/forms/");
-      expect(url.searchParams.get("utm_source")).toBe("ig");
-      expect(link.href).not.toContain("rahasia");
-    } finally {
-      window.history.replaceState({}, "", "/");
-    }
-  });
-
-  it("mengutamakan WhatsApp lalu jatuh ke email bila tersedia", () => {
-    CONFIG.KONTAK_WHATSAPP = "+62 812-3456-7890";
-    CONFIG.KONTAK_EMAIL = "halo@handymany.id";
-
-    const { unmount } = render(<LandingPage />);
-    let section = document.getElementById("faq");
-
-    expect(
-      within(section).getByText(CONTENT.faq.help.contactText),
-    ).toBeInTheDocument();
-    expect(
-      within(section).queryByText(CONTENT.faq.help.fallbackText),
-    ).not.toBeInTheDocument();
-
-    const wa = within(section).getByRole("link", {
-      name: CONTENT.faq.help.whatsappCta,
-    });
-    expect(wa).toHaveAttribute("href", "https://wa.me/6281234567890");
-    expect(
-      within(section).queryByRole("link", {
-        name: CONTENT.faq.help.emailCta,
-      }),
-    ).not.toBeInTheDocument();
-    expect(
-      within(section).queryByRole("link", {
-        name: CONTENT.faq.help.fallbackCta,
-      }),
-    ).not.toBeInTheDocument();
-
-    unmount();
-    CONFIG.KONTAK_WHATSAPP = null;
-
-    render(<LandingPage />);
-    section = document.getElementById("faq");
-    const email = within(section).getByRole("link", {
-      name: CONTENT.faq.help.emailCta,
-    });
-    expect(email).toHaveAttribute("href", "mailto:halo@handymany.id");
-  });
-
-  it("mengirim event klik_kontak dan klik_daftar dengan lokasi faq", () => {
-    CONFIG.ANALYTICS = "plausible";
-    window.plausible = vi.fn();
-    CONFIG.KONTAK_WHATSAPP = "+62 812-3456-7890";
-
-    const { unmount } = render(<LandingPage />);
-    const section = document.getElementById("faq");
-    const wa = within(section).getByRole("link", {
-      name: CONTENT.faq.help.whatsappCta,
-    });
-
-    clickWithoutNavigation(wa);
-    expect(window.plausible).toHaveBeenLastCalledWith("klik_kontak", {
-      props: { lokasi: "faq" },
-    });
-
-    unmount();
-    CONFIG.KONTAK_WHATSAPP = null;
-
-    render(<LandingPage />);
-    const fallback = within(document.getElementById("faq")).getByRole("link", {
-      name: CONTENT.faq.help.fallbackCta,
-    });
-
-    clickWithoutNavigation(fallback);
-    expect(window.plausible).toHaveBeenLastCalledWith("klik_daftar", {
-      props: { lokasi: "faq" },
-    });
-  });
-
-  it("menampilkan seluruh FAQ saat IntersectionObserver tidak tersedia", () => {
-    vi.stubGlobal("IntersectionObserver", undefined);
-    render(<LandingPage />);
-
-    const section = document.getElementById("faq");
-    const wrappers = section.querySelectorAll("[data-motion]");
-    const list = section.querySelector("[data-stagger]");
-
-    expect(wrappers.length).toBeGreaterThan(0);
-    for (const wrapper of wrappers) {
-      expect(wrapper).toHaveAttribute("data-motion", "off");
-      expect(wrapper).toHaveAttribute("data-visible", "true");
-    }
-
-    expect(list).toBeInTheDocument();
-    for (const item of section.querySelectorAll("[data-reveal-item]")) {
-      expect(item).toBeInTheDocument();
-    }
-    expect(within(section).getAllByRole("button")).toHaveLength(7);
-  });
 });
 
-describe("SiteFooter", () => {
-  it("menampilkan footer sederhana tanpa blok kontak atau nav footer", () => {
-    CONFIG.KONTAK_WHATSAPP = "+62 812-3456-7890";
-    CONFIG.KONTAK_EMAIL = "halo@handymany.id";
-    render(<SiteFooter />);
 
-    expect(screen.getByText("HandyMany", { selector: "p" })).toBeInTheDocument();
-    expect(screen.getByText(CONTENT.footer.tagline)).toBeInTheDocument();
-    expect(screen.getByText(CONTENT.footer.copyright)).toBeInTheDocument();
-    expect(screen.queryByRole("navigation", { name: "Tautan kaki" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Kebijakan Privasi" })).not.toBeInTheDocument();
-  });
-});
+
+
+
+

@@ -56,6 +56,11 @@ export default defineConfig({
           import.meta.dirname,
           "pre-register.html",
         ),
+
+        aplikasi: resolve(
+          import.meta.dirname,
+          "aplikasi.html",
+        ),
       },
 
       output: {

@@ -8,8 +8,9 @@ export function focusAnchorTarget(href) {
   if (typeof href !== "string" || !href.startsWith("#")) return;
   const id = href.slice(1);
   if (!id) return;
-  const section = document.getElementById(id);
-  if (!section) return;
+  const target = document.getElementById(id);
+  if (!target) return;
+  const section = target.matches("section") ? target : target.closest("section") || target;
   const heading = section.querySelector("h1, h2, h3, h4, h5, h6");
   if (!heading) return;
   heading.setAttribute("tabindex", "-1");
