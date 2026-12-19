@@ -32,7 +32,7 @@ Semua yang diganti pemilik ada di satu berkas ini:
 | Variabel | Keterangan |
 | --- | --- |
 | `CTA_URL` | Tujuan semua tombol **Daftar Sekarang** (formulir pelanggan). |
-| `CTA_TEKNISI_URL` | Tujuan tautan **Saya teknisi, ingin bergabung** dan **Gabung sebagai Teknisi**. Boleh sama dengan `CTA_URL`. |
+| `CTA_TEKNISI_URL` | Tujuan tautan **Gabung sebagai Teknisi**. Boleh sama dengan `CTA_URL`. |
 | `UNDUH_URL` | Hanya dipakai tombol unduh di `terima-kasih.html`. |
 | `FORM_ENTRY_SUMBER` | ID kolom prefill Google Form untuk "Sumber", mis. `entry.1234567890`. `null` = kirim sebagai parameter polos `utm_*`. |
 | `FORM_ENTRY_PERAN` | ID kolom prefill untuk "Peran", mis. `entry.0987654321`. `null` = kirim sebagai parameter polos `peran`. |
@@ -91,8 +91,8 @@ Event yang dikirim (props hanya `lokasi`, tanpa data pribadi):
 
 | Event | `lokasi` |
 | --- | --- |
-| `klik_daftar` | `nav`, `hero`, `kartu_pelanggan`, `penutup` |
-| `klik_teknisi` | `hero`, `kartu_teknisi` |
+| `klik_daftar` | `nav`, `kartu_pelanggan`, `penutup` |
+| `klik_teknisi` | `kartu_teknisi` |
 | `klik_unduh` | (tanpa props) |
 
 Cara memilih:

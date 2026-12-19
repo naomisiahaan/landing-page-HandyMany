@@ -16,7 +16,6 @@ export const CONTENT = {
     badge: "Early Access",
     title: "Jadilah Bagian dari Perjalanan HandyMany!",
     lead: "Pilih teknisi, atur jadwal kunjungan, dan bayar langsung ke teknisi setelah pekerjaan selesai.",
-    techLink: "Saya teknisi, ingin bergabung",
     imageAlt: "Tampilan aplikasi HandyMany",
     imageFallback: "Tangkapan layar aplikasi",
   },

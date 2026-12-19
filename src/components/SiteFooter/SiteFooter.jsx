@@ -26,7 +26,6 @@ export default function SiteFooter() {
         </div>
 
         <div className={styles.meta}>
-          <a className={styles.link} href="aplikasi.html">Isi Aplikasi</a>
           <p className={styles.copy}>{footer.copyright}</p>
         </div>
       </Container>

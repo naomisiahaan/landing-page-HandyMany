@@ -177,6 +177,22 @@ export function ChevronDownIcon({ className }) {
   );
 }
 
+export function ChevronLeftIcon({ className }) {
+  return (
+    <Icon className={className}>
+      <path d="m15 18-6-6 6-6" />
+    </Icon>
+  );
+}
+
+export function ChevronRightIcon({ className }) {
+  return (
+    <Icon className={className}>
+      <path d="m9 18 6-6-6-6" />
+    </Icon>
+  );
+}
+
 export function UserFormIcon() {
   return (
     <Icon>

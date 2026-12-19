@@ -17,22 +17,22 @@ describe("trackEvent", () => {
 
   it("tidak melakukan apa pun saat ANALYTICS 'none'", () => {
     window.plausible = vi.fn(); window.gtag = vi.fn();
-    trackEvent("klik_daftar", { lokasi: "hero" });
+    trackEvent("klik_daftar", { lokasi: "penutup" });
     expect(window.plausible).not.toHaveBeenCalled();
     expect(window.gtag).not.toHaveBeenCalled();
   });
 
   it("memanggil adaptor Plausible yang benar", () => {
     CONFIG.ANALYTICS = "plausible"; window.plausible = vi.fn(); window.gtag = vi.fn();
-    trackEvent("klik_daftar", { lokasi: "hero" });
-    expect(window.plausible).toHaveBeenCalledWith("klik_daftar", { props: { lokasi: "hero" } });
+    trackEvent("klik_daftar", { lokasi: "penutup" });
+    expect(window.plausible).toHaveBeenCalledWith("klik_daftar", { props: { lokasi: "penutup" } });
     expect(window.gtag).not.toHaveBeenCalled();
   });
 
   it("memanggil adaptor GA4 yang benar", () => {
     CONFIG.ANALYTICS = "ga4"; window.plausible = vi.fn(); window.gtag = vi.fn();
-    trackEvent("klik_teknisi", { lokasi: "hero" });
-    expect(window.gtag).toHaveBeenCalledWith("event", "klik_teknisi", { lokasi: "hero" });
+    trackEvent("klik_teknisi", { lokasi: "kartu_teknisi" });
+    expect(window.gtag).toHaveBeenCalledWith("event", "klik_teknisi", { lokasi: "kartu_teknisi" });
     expect(window.plausible).not.toHaveBeenCalled();
   });
 
@@ -59,11 +59,8 @@ describe("event klik CTA di halaman", () => {
     clickWithoutNavigation(within(header).getByRole("link", { name: "Daftar Sekarang" }));
     expect(window.plausible).toHaveBeenLastCalledWith("klik_daftar", { props: { lokasi: "nav" } });
 
-    clickWithoutNavigation(within(hero).getByRole("link", { name: "Daftar Sekarang" }));
-    expect(window.plausible).toHaveBeenLastCalledWith("klik_daftar", { props: { lokasi: "hero" } });
-
-    clickWithoutNavigation(within(hero).getByRole("link", { name: "Saya teknisi, ingin bergabung" }));
-    expect(window.plausible).toHaveBeenLastCalledWith("klik_teknisi", { props: { lokasi: "hero" } });
+    expect(within(hero).queryByRole("link", { name: "Daftar Sekarang" })).not.toBeInTheDocument();
+    expect(within(hero).queryByRole("link", { name: "Saya teknisi, ingin bergabung" })).not.toBeInTheDocument();
 
     clickWithoutNavigation(within(caraKerja).getByRole("link", { name: "Gabung sebagai Teknisi" }));
     expect(window.plausible).toHaveBeenLastCalledWith("klik_teknisi", { props: { lokasi: "alur_teknisi" } });
@@ -78,7 +75,7 @@ describe("event klik CTA di halaman", () => {
     expect(window.plausible).toHaveBeenLastCalledWith("klik_daftar", { props: { lokasi: "penutup" } });
 
     const calls = window.plausible.mock.calls.filter(([name]) => ["klik_daftar", "klik_teknisi", "lihat_detail"].includes(name));
-    expect(calls).toHaveLength(7);
+    expect(calls).toHaveLength(5);
   });
 
   it("mengirim klik_unduh tanpa data pribadi di halaman terima kasih", () => {
@@ -92,9 +89,11 @@ describe("event klik CTA di halaman", () => {
     window.history.replaceState({}, "", "/?utm_source=ig&utm_medium=ads");
     try {
       render(<LandingPage />);
-      const hero = document.getElementById("top");
-      const cta = within(hero).getByRole("link", { name: "Daftar Sekarang" });
-      expect(new URL(cta.href).searchParams.get("utm_source")).toBe("ig");
+      const main = document.getElementById("konten");
+      const cta = within(main).getAllByRole("link", { name: "Daftar Sekarang" })[0];
+      const url = new URL(cta.href);
+      expect(url.href).toContain("docs.google.com/forms/");
+      expect(url.searchParams.get("utm_source")).toBe("ig");
       window.history.replaceState({}, "", "/?utm_source=telegram");
       clickWithoutNavigation(cta);
       expect(new URL(cta.href).searchParams.get("utm_source")).toBe("telegram");

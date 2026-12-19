@@ -258,6 +258,10 @@
   cursor: not-allowed;
 }
 
+.navBtn svg {
+  display: block;
+}
+
 .navBtn:focus-visible,
 .dot:focus-visible,
 .featureCard:focus-visible {

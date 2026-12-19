@@ -4,6 +4,7 @@ import Section from "../Section/Section.jsx";
 import Reveal from "../Reveal/Reveal.jsx";
 import CtaLink from "../Button/CtaLink.jsx";
 import PhoneMockup from "../PhoneMockup/PhoneMockup.jsx";
+import { ChevronLeftIcon, ChevronRightIcon } from "../Icons.jsx";
 import { CONFIG } from "../../config.js";
 import { trackEvent } from "../../lib/analytics.js";
 import { ROLES, ORDER_STAGES } from "../../data/appTour.js";
@@ -86,6 +87,32 @@ function ScreenImageInner({ roleId, feature, eager = false }) {
 export function ScreenImage({ roleId, feature, eager = false }) {
   const key = `${roleId}:${feature.layar ?? feature.id}`;
   return <ScreenImageInner key={key} roleId={roleId} feature={feature} eager={eager} />;
+}
+
+export function TechnicianJoinCard() {
+  return (
+    <div className={styles.mitraBand}>
+      <div className={styles.mitraBandCopy}>
+        <p className={styles.mitraBandLabel}>Teknisi</p>
+        <h3 className={styles.mitraBandTitle}>Punya keahlian jasa rumah? Tumbuh bersama HandyMany.</h3>
+        <p className={styles.mitraBandText}>
+          Daftar lebih awal sebagai teknisi dan jangkau pelanggan di Batam saat platform diluncurkan.
+        </p>
+      </div>
+      <div className={styles.mitraBandAction}>
+        <CtaLink
+          base={CONFIG.CTA_TEKNISI_URL}
+          peran={CONFIG.PERAN_TEKNISI}
+          eventName="klik_teknisi"
+          lokasi="tur_teknisi"
+          variant="inverse"
+          className={styles.mitraBandBtn}
+        >
+          Gabung sebagai Teknisi
+        </CtaLink>
+      </div>
+    </div>
+  );
 }
 
 function roleFromHash(hash) {
@@ -264,11 +291,11 @@ export default function AppShowcaseSection({ standalone = false, sectionId = "ap
                         </PhoneMockup>
                         <div className={styles.phoneNav}>
                           <button type="button" className={styles.navBtn} onClick={() => selectFeature(idx - 1, true)} disabled={idx === 0} aria-label="Layar sebelumnya">
-                            <span aria-hidden="true">←</span>
+                            <ChevronLeftIcon />
                           </button>
                           <span className={styles.navCount} aria-hidden="true">{idx + 1} / {r.features.length}</span>
                           <button type="button" className={styles.navBtn} onClick={() => selectFeature(idx + 1, true)} disabled={idx === r.features.length - 1} aria-label="Layar berikutnya">
-                            <span aria-hidden="true">→</span>
+                            <ChevronRightIcon />
                           </button>
                         </div>
                         <div className={styles.dots} aria-label="Pilih layar">
@@ -337,30 +364,6 @@ export default function AppShowcaseSection({ standalone = false, sectionId = "ap
                       </div>
                     </div>
                   </div>
-
-                  {r.id === "teknisi" && (
-                    <div className={styles.mitraBand}>
-                      <div className={styles.mitraBandCopy}>
-                        <p className={styles.mitraBandLabel}>Teknisi</p>
-                        <h3 className={styles.mitraBandTitle}>Punya keahlian jasa rumah? Tumbuh bersama HandyMany.</h3>
-                        <p className={styles.mitraBandText}>
-                          Daftar lebih awal sebagai teknisi dan jangkau pelanggan di Batam saat platform diluncurkan.
-                        </p>
-                      </div>
-                      <div className={styles.mitraBandAction}>
-                        <CtaLink
-                          base={CONFIG.CTA_TEKNISI_URL}
-                          peran={CONFIG.PERAN_TEKNISI}
-                          eventName="klik_teknisi"
-                          lokasi="tur_teknisi"
-                          variant="inverse"
-                          className={styles.mitraBandBtn}
-                        >
-                          Gabung sebagai Teknisi
-                        </CtaLink>
-                      </div>
-                    </div>
-                  )}
                 </>
               )}
             </div>
@@ -449,6 +452,4 @@ export default function AppShowcaseSection({ standalone = false, sectionId = "ap
     </Section>
   );
 }
-
-
 

@@ -1,9 +1,7 @@
 
 import Container from "../Container/Container.jsx";
 import Section from "../Section/Section.jsx";
-import CtaLink from "../Button/CtaLink.jsx";
 import { CONTENT } from "../../content.js";
-import { CONFIG } from "../../config.js";
 import styles from "./Hero.module.css";
 
 import gambarPengguna from "../../assets/15 – Beranda Pengguna.png";
@@ -24,27 +22,6 @@ export default function Hero() {
           </h1>
 
           <p className={styles.lead}>{CONTENT.hero.lead}</p>
-
-          <div className={styles.actions}>
-            <CtaLink
-              base={CONFIG.CTA_URL}
-              eventName="klik_daftar"
-              lokasi="hero"
-              className={styles.primaryCta}
-            >
-              {CONTENT.ctaDaftar}
-            </CtaLink>
-
-            <CtaLink
-              base={CONFIG.CTA_TEKNISI_URL}
-              peran={CONFIG.PERAN_TEKNISI}
-              eventName="klik_teknisi"
-              lokasi="hero"
-              text
-            >
-              {CONTENT.hero.techLink}
-            </CtaLink>
-          </div>
         </div>
 
         <div className={styles.mockup}>

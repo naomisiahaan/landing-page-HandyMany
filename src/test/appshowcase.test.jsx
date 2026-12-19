@@ -4,13 +4,37 @@ import userEvent from "@testing-library/user-event";
 import LandingPage from "../pages/LandingPage.jsx";
 import AppPage from "../pages/AppPage.jsx";
 import { ScreenImage } from "../components/AppShowcaseSection/AppShowcaseSection.jsx";
-import { ORDER_STAGES } from "../data/appTour.js";
+import { ORDER_STAGES, ROLES } from "../data/appTour.js";
 import { CONFIG } from "../config.js";
 
 function clickWithoutNavigation(element) {
   const prevent = (event) => event.preventDefault();
   document.addEventListener("click", prevent);
   try { fireEvent.click(element); } finally { document.removeEventListener("click", prevent); }
+}
+
+function expectNavIcon(button) {
+  const svg = button.querySelector("svg");
+  expect(svg).not.toBeNull();
+  expect(svg).toBeVisible();
+  expect(svg).toHaveAttribute("viewBox", "0 0 24 24");
+  expect(svg).toHaveAttribute("aria-hidden", "true");
+  expect(svg).toHaveAttribute("focusable", "false");
+  const style = window.getComputedStyle(button);
+  expect(Number.parseFloat(style.width)).toBeGreaterThanOrEqual(48);
+  expect(Number.parseFloat(style.height)).toBeGreaterThanOrEqual(48);
+}
+
+function expectNavReady(panel, firstIndex, lastIndex = 3) {
+  const prev = within(panel).getByRole("button", { name: "Layar sebelumnya" });
+  const next = within(panel).getByRole("button", { name: "Layar berikutnya" });
+  expect(prev).toHaveClass(/navBtn/);
+  expect(next).toHaveClass(/navBtn/);
+  expect(prev.disabled).toBe(firstIndex === 0);
+  expect(next.disabled).toBe(firstIndex === lastIndex);
+  expectNavIcon(prev);
+  expectNavIcon(next);
+  return { prev, next };
 }
 
 afterEach(() => {
@@ -79,6 +103,75 @@ describe("AppPage", () => {
     expect(screen.getByRole("tab", { name: "Pengguna" })).toHaveAttribute("aria-selected", "true");
   });
 
+  it("render awal #teknisi memakai ikon nav SVG dan tombol 48x48", () => {
+    window.history.replaceState({}, "", "/aplikasi.html#teknisi");
+    render(<AppPage />);
+    const panel = document.getElementById("panel-teknisi");
+    expect(screen.getByRole("tab", { name: "Teknisi" })).toHaveAttribute("aria-selected", "true");
+    expect(within(panel).getByText("Daftar sebagai penyedia")).toBeInTheDocument();
+    expectNavReady(panel, 0);
+  });
+
+  it("klik tab Teknisi dari #pengguna memakai kontrol nav yang sama", async () => {
+    window.history.replaceState({}, "", "/aplikasi.html#pengguna");
+    render(<AppPage />);
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("tab", { name: "Teknisi" }));
+    expect(window.location.hash).toBe("#teknisi");
+    const panel = document.getElementById("panel-teknisi");
+    expectNavReady(panel, 0);
+  });
+
+  it("nav berikon di layar pertama, tengah, dan terakhir untuk kedua peran", async () => {
+    window.history.replaceState({}, "", "/aplikasi.html#pengguna");
+    render(<AppPage />);
+    const user = userEvent.setup();
+    for (const roleId of ["pengguna", "teknisi"]) {
+      if (roleId === "teknisi") await user.click(screen.getByRole("tab", { name: "Teknisi" }));
+      const panel = document.getElementById(`panel-${roleId}`);
+      const dots = within(panel).getAllByRole("button", { name: /^Layar \d+ dari 4:/ });
+      expect(dots).toHaveLength(4);
+      for (const index of [0, 2, 3]) {
+        await user.click(dots[index]);
+        expectNavReady(panel, index);
+      }
+    }
+  });
+
+  it("fitur teknisi segera tanpa gambar tetap memakai ikon nav", async () => {
+    const feature = ROLES.find((r) => r.id === "teknisi").features[3];
+    const original = { ...feature };
+    Object.assign(feature, { status: "segera", gambar: undefined, layar: undefined });
+    try {
+      window.history.replaceState({}, "", "/aplikasi.html#teknisi");
+      render(<AppPage />);
+      const panel = document.getElementById("panel-teknisi");
+      const dots = within(panel).getAllByRole("button", { name: /^Layar \d+ dari 4:/ });
+      await userEvent.setup().click(dots[3]);
+      expect(within(panel).getByRole("img", { name: "Layar Terima pesanan di aplikasi HandyMany" })).toHaveTextContent("Segera hadir");
+      expectNavReady(panel, 3);
+    } finally {
+      Object.assign(feature, original);
+    }
+  });
+
+  it("tidak mencatat error atau warn konsol saat membuka #teknisi", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    window.history.replaceState({}, "", "/aplikasi.html#teknisi");
+    render(<AppPage />);
+    const panel = document.getElementById("panel-teknisi");
+    const dots = within(panel).getAllByRole("button", { name: /^Layar \d+ dari 4:/ });
+    const user = userEvent.setup();
+    for (const index of [1, 2, 3]) await user.click(dots[index]);
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      const img = panel.querySelector("img");
+      if (img) fireEvent.error(img);
+    }
+    expect(error).not.toHaveBeenCalled();
+    expect(warn).not.toHaveBeenCalled();
+  });
+
   it("CTA tur punya href/UTM/lokasi event benar", async () => {
     CONFIG.ANALYTICS = "plausible";
     window.plausible = vi.fn();
@@ -102,11 +195,13 @@ describe("AppPage", () => {
     expect(window.plausible).toHaveBeenCalledWith("klik_teknisi", { props: { lokasi: "tur_teknisi" } });
   });
 
-  it("menampilkan alur dua jalur dan kembali ke beranda", () => {
+  it("menampilkan alur dua jalur dan CTA penutup seperti halaman utama", () => {
     render(<AppPage />);
     expect(screen.getByRole("heading", { level: 2, name: "Alur satu pesanan" })).toBeInTheDocument();
     for (const stage of ORDER_STAGES) expect(screen.getAllByText(stage.label).length).toBeGreaterThan(0);
-    expect(screen.getByRole("link", { name: "Kembali ke beranda" })).toHaveAttribute("href", "index.html#peran");
+    const closing = document.getElementById("siap-mencoba");
+    expect(within(closing).getByRole("heading", { level: 2, name: "Siap mencoba HandyMany?" })).toBeInTheDocument();
+    expect(within(closing).getByRole("link", { name: "Daftar Sekarang" })).toBeInTheDocument();
   });
 });
 

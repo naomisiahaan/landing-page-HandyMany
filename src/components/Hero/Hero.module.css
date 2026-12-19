@@ -53,21 +53,10 @@
 
 .lead {
   max-width: 34rem;
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-6);
   color: var(--color-gray);
   font-size: var(--text-lead);
   line-height: 1.5;
-}
-
-.actions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.primaryCta {
-  width: 100%;
 }
 
 /* Dua mockup HP HandyMany */
@@ -120,10 +109,6 @@
     padding-block: calc(var(--header-h) + var(--header-clearance)) 80px;
   }
 
-  .primaryCta {
-    width: auto;
-  }
-
   .mockup {
     min-height: 480px;
   }
@@ -174,8 +159,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .badge,
   .title,
-  .lead,
-  .actions {
+  .lead {
     animation: hero-in var(--dur-base) var(--ease-out) both;
   }
 
@@ -189,10 +173,6 @@
 
   .lead {
     animation-delay: 100ms;
-  }
-
-  .actions {
-    animation-delay: 150ms;
   }
 
   @keyframes hero-in {
